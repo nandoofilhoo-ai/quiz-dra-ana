@@ -504,12 +504,10 @@ test('frontend aponta para o webhook n8n validado', () => {
     assert.match(source, /const N8N_WEBHOOK_URL = 'https:\/\/dinastia-n8n-webhook\.q4obno\.easypanel\.host\/webhook\/quiz-events';/);
 });
 
-test('submissão aguarda a confirmação do webhook antes de navegar para o WhatsApp', async () => {
-    let resolveFetch;
-    const delayedFetch = new Promise(resolve => { resolveFetch = resolve; });
+test('submissão enfileira o lead via beacon antes de navegar para o WhatsApp', async () => {
     const { api, getElement, networkCalls, window } = loadFlow({
         webhookUrl: 'https://events.example/webhook',
-        fetchImpl: () => delayedFetch
+        fetchImpl: () => Promise.resolve({ ok: true })
     });
     const { state, handleLeadSubmit } = api;
 
@@ -525,9 +523,8 @@ test('submissão aguarda a confirmação do webhook antes de navegar para o What
     const submission = api.handleLeadSubmit({ preventDefault() {} });
 
     assert.equal(networkCalls.length, 1);
-    assert.equal(window.location.href, undefined);
-    resolveFetch({ ok: true });
     await submission;
+    assert.equal(networkCalls[0].kind, 'beacon');
     assert.match(window.location.href, /^https:\/\/wa\.me\/5524992331416\?text=/);
 });
 

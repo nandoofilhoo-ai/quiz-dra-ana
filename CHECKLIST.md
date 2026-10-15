@@ -30,7 +30,7 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 - [!] Conta ManyChat não auditável/configurável enquanto o token disponibilizado retornar HTTP 401. A API pública também não cria gatilhos ou fluxos visuais do Instagram; a configuração depende da interface e de acesso administrativo válido.
 - [x] `n8n_workflow.json` revisado como template local inativo: nós de escrita desabilitados, incluindo o nó CRM, sem endpoint ou token literal.
 - [x] n8n remoto ativo e validado com eventos sintéticos nas abas `Analytics_Funil` e `Leads_Qualificados`; CRM permanece desabilitado.
-- [x] Envio de lead aguarda a confirmação HTTP do webhook antes do redirecionamento para o WhatsApp; falhas não são silenciosas.
+- [x] Envio de lead é enfileirado via `sendBeacon` antes do redirecionamento para o WhatsApp, com fallback `fetch`/`keepalive`.
 - [~] CRM adiado; não versionar tokens, credenciais, IDs privados ou placeholders que aparentem integração ativa.
 - [~] GA4/GTM adiados; a telemetria futura deve seguir o contrato local sem PII.
 - [x] Deploy público na Vercel validado; domínio personalizado e link oficial definitivo permanecem pendentes.

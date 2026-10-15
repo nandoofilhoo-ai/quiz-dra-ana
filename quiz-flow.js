@@ -741,9 +741,15 @@ async function handleLeadSubmit(event) {
         const label = button.querySelector('span');
         if (label) label.textContent = 'Encaminhando seus dados...';
     }
+    const payload = buildLeadPayload(contact);
     try {
-        const delivered = await sendEvent(buildLeadPayload(contact));
-        if (!delivered) throw new Error('Webhook não confirmou o recebimento do lead');
+        const beaconQueued = navigator.sendBeacon
+            ? navigator.sendBeacon(N8N_WEBHOOK_URL, new Blob([JSON.stringify(payload)], { type: 'application/json' }))
+            : false;
+        if (!beaconQueued) {
+            const delivered = await sendEvent(payload);
+            if (!delivered) throw new Error('Webhook não confirmou o recebimento do lead');
+        }
         window.location.href = buildWhatsappHandoff(contact);
     } catch (error) {
         console.warn('Lead não enviado; o redirecionamento foi interrompido:', error);
