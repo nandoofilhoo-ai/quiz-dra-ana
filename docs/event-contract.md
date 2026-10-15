@@ -91,6 +91,7 @@ Assim, não existe uma regra geral de “pular o WhatsApp”: a exceção depend
 - Endpoint n8n: `https://dinastia-n8n-webhook.q4obno.easypanel.host/webhook/quiz-events`.
 - Estado atual: ativo e validado com eventos sintéticos nas abas `Analytics_Funil` e `Leads_Qualificados`; o CRM permanece desabilitado.
 - No envio do formulário, o navegador enfileira o `lead_submission` com `sendBeacon` antes de redirecionar para o WhatsApp, permitindo a gravação mesmo que o titular abandone a conversa. Se o navegador não aceitar o beacon, usa `fetch` com `keepalive` como fallback.
+- Os nós remotos do Google Sheets usam mapeamento explícito dos campos de `body` para as colunas, não `autoMapInputData`, porque o webhook recebe um envelope com `headers`, `query` e `body`.
 - O workflow só poderá ser ativado depois de configurar a URL real, a chave por variável segura e os destinos aprovados.
 - URLs fictícias, tokens em código e fallbacks que aparentem funcionar não são permitidos.
 

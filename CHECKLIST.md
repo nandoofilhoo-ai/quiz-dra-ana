@@ -31,6 +31,7 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 - [x] `n8n_workflow.json` revisado como template local inativo: nós de escrita desabilitados, incluindo o nó CRM, sem endpoint ou token literal.
 - [x] n8n remoto ativo e validado com eventos sintéticos nas abas `Analytics_Funil` e `Leads_Qualificados`; CRM permanece desabilitado.
 - [x] Envio de lead é enfileirado via `sendBeacon` antes do redirecionamento para o WhatsApp, com fallback `fetch`/`keepalive`.
+- [x] Mapeamento remoto das colunas do Google Sheets fixado explicitamente a partir de `body`, validado para analytics e lead sem PII real.
 - [~] CRM adiado; não versionar tokens, credenciais, IDs privados ou placeholders que aparentem integração ativa.
 - [~] GA4/GTM adiados; a telemetria futura deve seguir o contrato local sem PII.
 - [x] Deploy público na Vercel validado; domínio personalizado e link oficial definitivo permanecem pendentes.
