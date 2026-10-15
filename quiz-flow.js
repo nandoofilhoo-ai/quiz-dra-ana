@@ -689,8 +689,13 @@ function isWebhookConfigured() {
 async function sendEvent(payload) {
     if (!isWebhookConfigured() || typeof fetch !== 'function') return false;
     try {
-        await fetch(N8N_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-        return true;
+        const response = await fetch(N8N_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            keepalive: payload?.event_type === 'lead_submission'
+        });
+        return response?.ok !== false;
     } catch (error) {
         console.warn('Falha ao enviar evento:', error);
         return false;
@@ -736,8 +741,23 @@ async function handleLeadSubmit(event) {
         const label = button.querySelector('span');
         if (label) label.textContent = 'Encaminhando seus dados...';
     }
-    sendEvent(buildLeadPayload(contact)).catch(error => console.warn('Falha ao iniciar envio do evento:', error));
-    window.location.href = buildWhatsappHandoff(contact);
+    try {
+        const delivered = await sendEvent(buildLeadPayload(contact));
+        if (!delivered) throw new Error('Webhook não confirmou o recebimento do lead');
+        window.location.href = buildWhatsappHandoff(contact);
+    } catch (error) {
+        console.warn('Lead não enviado; o redirecionamento foi interrompido:', error);
+        if (button) {
+            button.disabled = false;
+            const label = button.querySelector('span');
+            if (label) label.textContent = 'Tentar enviar novamente';
+        }
+        const status = document.getElementById('submitStatus');
+        if (status) {
+            status.hidden = false;
+            status.textContent = 'Não conseguimos registrar seus dados agora. Verifique sua conexão e tente novamente.';
+        }
+    }
 }
 
 function sendAutoHeight() {

@@ -1005,6 +1005,14 @@ body {
     box-shadow: 0 16px 30px -10px rgba(12, 132, 83, 0.65);
 }
 
+.form-status {
+    margin: 12px 0 0;
+    color: var(--bordeaux, #7c111b);
+    font-size: 0.84rem;
+    line-height: 1.45;
+    text-align: center;
+}
+
 .trust-footer {
     text-align: center;
     font-size: 0.75rem;
