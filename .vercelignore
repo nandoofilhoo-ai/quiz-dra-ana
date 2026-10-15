@@ -1,7 +1,15 @@
 .git/
 .vercel/
+.superpowers/
 node_modules/
 tests/
+docs/
+AGENTS.md
+CHECKLIST.md
+n8n_workflow.json
+iframe_test.html
+.env
+.env.*
 video-frames/
 chat.md
 *.docx
