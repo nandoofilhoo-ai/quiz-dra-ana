@@ -8,13 +8,13 @@ Instagram e TikTok fazem acolhimento e encaminhamento para o formulário de tria
 
 O formulário é a etapa de triagem. O contato só deve ser solicitado depois da devolutiva e do consentimento. Se o caso for dispensado, não coletar contato: oferecer orientação geral segura e a opção de refazer as perguntas.
 
-## Palavras-chave
+## Palavras-chave — reservadas, ainda não ativadas
 
-Cadastrar, preservando acentos, as palavras-chave:
+As palavras abaixo ficam reservadas para uma segunda fase. Não criar gatilhos por palavras-chave na configuração inicial:
 
 `BANCO` · `DIREITO` · `BLOQUEIO` · `PIX` · `DÍVIDA` · `FINANCIAMENTO` · `RECEBÍVEIS`
 
-As palavras podem ser reconhecidas sem diferenciar maiúsculas e minúsculas, mas não devem disparar respostas para insultos, reclamações genéricas ou assuntos fora do contexto. O fallback deve assumir dúvida, não qualificar o caso automaticamente.
+Quando forem ativadas, poderão ser reconhecidas sem diferenciar maiúsculas e minúsculas, mas não deverão disparar respostas para insultos, reclamações genéricas ou assuntos fora do contexto. O fallback deve assumir dúvida, não qualificar o caso automaticamente.
 
 ## Mensagens operacionais
 
@@ -79,3 +79,4 @@ No TikTok, priorizar comentário e bio. Não criar automação de DM sem acesso 
 - Janela de follow-up: respeitar a janela do canal no momento da configuração; não registrar prazo comercial inventado.
 - TikTok e Instagram: ativação depende dos acessos e permissões da cliente.
 - Rastreamento: só adicionar UTMs depois de definir o link oficial e o contrato de eventos; não inserir IDs privados no documento.
+- Escopo inicial confirmado: novos seguidores, interações breves/DM padrão e comentários; gatilhos por palavras-chave ficam fora da primeira ativação.

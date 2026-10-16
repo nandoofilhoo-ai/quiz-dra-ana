@@ -40,7 +40,7 @@ Uma alteração em uma superfície não atualiza automaticamente a outra; qualqu
 
 ## Entradas sociais
 
-As automações podem começar por comentário, mensagem direta, palavra-chave, novo seguidor quando o canal permitir ou link rastreado. As mensagens operacionais, palavras-chave e condições ficam em `docs/social-automation-spec.md`.
+As automações iniciais começam por novo seguidor quando o canal permitir, interações breves/mensagem direta padrão, comentários e, quando autorizado, link rastreado. Gatilhos por palavras-chave ficam reservados para uma segunda fase. As mensagens operacionais e condições ficam em `docs/social-automation-spec.md`.
 
 Todas as mensagens direcionam para o formulário pelo link oficial do canal. Não inserir URL fictícia, não pedir documentos em comentários e não prestar consultoria por DM.
 
