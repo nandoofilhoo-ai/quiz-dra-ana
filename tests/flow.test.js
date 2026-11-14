@@ -279,12 +279,14 @@ test('crédito rural segue as sete perguntas definidas e permite múltipla sele�
     renderQuestion();
     assert.match(elements.get('step2Options').innerHTML, /type="checkbox"/);
     toggleMultiSelect('Custeio', 'custeio', true);
+    toggleMultiSelect('CPR', 'cpr', true);
     confirmMultiSelect();
     renderQuestion();
     toggleMultiSelect('Juros e encargos altos demais', 'juros_altos', true);
+    toggleMultiSelect('Alta no custo dos insumos', 'alta_insumos', true);
     confirmMultiSelect();
 
-    assert.deepEqual(JSON.parse(JSON.stringify(state.answers.map(answer => answer.value))), [['custeio'], ['juros_altos']]);
+    assert.deepEqual(JSON.parse(JSON.stringify(state.answers.map(answer => answer.value))), [['custeio', 'cpr'], ['juros_altos', 'alta_insumos']]);
     assert.equal(state.questionIndex, 5);
 });
 
