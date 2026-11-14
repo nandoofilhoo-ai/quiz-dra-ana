@@ -2,13 +2,13 @@
 <html lang="pt-BR" data-quiz-theme="sculpted">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Análise Bancária | Dra. Ana Maria Magalhães</title>
     <link rel="icon" type="image/webp" href="/imagens/logo-am.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="image" href="assets/visuals/sculpted-bordeaux.webp" fetchpriority="high">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/visuals/ana-magalhaes-banner.webp" fetchpriority="high">
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="themes.css">
 </head>
@@ -16,9 +16,10 @@
     <main class="stage">
         <div class="shell">
             <aside class="aside">
+                <img class="aside-portrait" src="assets/visuals/ana-magalhaes-banner.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
                 <div class="brand brand-aside">
                     <div class="brand-crest" aria-hidden="true">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        <img src="imagens/logo-am.webp" alt="" width="52" height="52" decoding="async">
                     </div>
                     <div class="brand-info">
                         <h2>Dra. Ana Maria Magalhães</h2>
@@ -164,7 +165,7 @@
                             <p class="authority-disclaimer">Esta devolutiva resume as respostas informadas. O especialista poderá solicitar documentos adicionais no próximo contato.</p>
                         </article>
                         <div class="contact-intro">
-                            <div class="whatsapp-mark" aria-hidden="true">◔</div>
+                            <div class="whatsapp-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.8 8.5c.4 2.8 2.2 4.6 5 5l1.2-1.2 1.8.5c.3.1.5.3.5.6v1.3c0 .4-.3.7-.7.7-4.6-.1-8.3-3.8-8.4-8.4 0-.4.3-.7.7-.7h1.3c.3 0 .5.2.6.5l.5 1.8-1.2 1.2Z"/></svg></div>
                             <div><h3>Falta pouco...</h3><p id="documentsHint"></p></div>
                         </div>
                         <form id="leadForm" onsubmit="handleLeadSubmit(event)">
@@ -185,7 +186,7 @@
                             <button type="submit" class="cta-btn" id="btnSubmit"><span>Enviar informações ao especialista</span><span aria-hidden="true">→</span></button>
                             <p class="form-status" id="submitStatus" role="alert" hidden></p>
                         </form>
-                        <div class="trust-footer"><span>🔒 Atendimento sigiloso · LGPD</span></div>
+                        <div class="trust-footer"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Atendimento sigiloso · LGPD</span></div>
                     </section>
 
                     <section class="quiz-step" id="disqualifiedStep">

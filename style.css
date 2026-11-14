@@ -1,29 +1,37 @@
-/* ==========================================================================
-   QUIZ BANCÁRIO PREMIUM — Dra. Ana Maria Magalhães
-   Design editorial (Off-White, Deep Navy, Rich Gold, Emerald)
-   ========================================================================== */
+/* Base visual; o tema alinhado ao site principal está em themes.css. */
 
 :root {
-    --ink: #173a36;
-    --ink-soft: #31534e;
-    --muted: #687a76;
-    --muted-light: #91a09d;
-    --burgundy: #680b12;
-    --burgundy-soft: #f5e9e9;
-    --gold: #b69652;
-    --gold-bright: #cfb36e;
-    --gold-soft: #faf5e9;
+    --ink: #2b1e1b;
+    --ink-soft: #5e4b45;
+    --muted: #5e4b45;
+    --muted-light: #8a6a55;
+    --burgundy: #6b1e2e;
+    --burgundy-soft: #f5e6e3;
+    --bordeaux: #6b1e2e;
+    --gold: #c9a55c;
+    --gold-bright: #c9a55c;
+    --gold-soft: #faf0d7;
+    --gold-bg: #faf0d7;
     --accent: var(--burgundy);
     --accent-soft: var(--burgundy-soft);
-    --surface: #fbfcfa;
-    --surface-muted: #e9f0ed;
-    --line: #d6e1dc;
-    --radius-lg: 24px;
+    --surface: #faf6f1;
+    --surface-muted: #faf0d7;
+    --bg-card: #ffffff;
+    --border-cool: #e6d9cf;
+    --border-warm: #b08d57;
+    --navy: #3b1119;
+    --slate: #5e4b45;
+    --slate-dim: #8a6a55;
+    --emerald: #2e6b45;
+    --emerald-deep: #2e6b45;
+    --emerald-bg: #eaf2ec;
+    --line: #e6d9cf;
+    --radius-lg: 20px;
     --radius-md: 12px;
-    --radius-sm: 7px;
-    --shadow-main: 0 18px 48px -28px rgba(23, 58, 54, 0.34);
-    --shadow-hover: 0 12px 24px -18px rgba(180, 95, 75, 0.42);
-    --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    --radius-sm: 6px;
+    --shadow-main: 0 10px 30px rgba(43, 30, 27, 0.1);
+    --shadow-hover: 0 12px 30px rgba(59, 17, 25, 0.14);
+    --transition: all 0.2s ease-out;
 }
 
 /* Identidade visual: bordeaux e dourado sobre o fundo original. */
