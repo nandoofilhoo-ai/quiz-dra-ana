@@ -10,7 +10,8 @@ O bot coleta contexto, aplica somente filtros confirmados, entrega orientação 
 
 - Visual aprovado para o formulário: `Sculpted Bordeaux`.
 - Laudo removido da V1: não há oferta, preço, caminho de contratação ou coleta de contato associada a laudo.
-- CRM, GA4/GTM e domínio permanecem adiados até que acessos e definições estejam disponíveis.
+- GoHighLevel foi definido como CRM; a integração permanece pendente até que acessos, mapeamento e configuração segura estejam disponíveis.
+- GA4/GTM e domínio permanecem adiados até que acessos e definições estejam disponíveis.
 - A conta ManyChat não é auditável enquanto o token disponível retornar HTTP 401.
 - O workflow remoto do n8n está ativo e foi validado com eventos sintéticos; a chave permanece fora do repositório.
 - Faixas de valor são contexto/priorização; não há corte automático por valor sem decisão comercial confirmada.
@@ -53,7 +54,7 @@ Todas as mensagens direcionam para o formulário pelo link oficial do canal. Nã
 - Formulário web: fonte executável da triagem; visual aprovado `Sculpted Bordeaux`.
 - n8n: contrato local em `docs/event-contract.md`; endpoint remoto validado nas abas de analytics e leads, com CRM desabilitado.
 - Google Sheets: dependência de analytics/contingência adiada com GA4/GTM; não é ferramenta operacional diária.
-- CRM: adiado; não há integração nem ID para versionar.
+- CRM: GoHighLevel definido; não há integração ativa nem ID para versionar. A escrita só deve ser habilitada após acesso, mapeamento, credencial segura e testes aprovados.
 - WhatsApp comercial: o número atualmente presente no frontend permanece pendente de confirmação e não é tratado como definitivo neste documento.
 - Domínio personalizado: adiado; deploy público na Vercel validado.
 
@@ -69,7 +70,7 @@ O consentimento obrigatório é exibido antes da captura:
 
 - Acessos válidos à conta ManyChat, Instagram e TikTok.
 - Monitoramento do workflow remoto e manutenção da credencial segura do n8n.
-- Decisão e acesso ao CRM.
+- Acesso e implementação do GoHighLevel: pipeline, campos, deduplicação, credencial segura, escrita via n8n, testes e ativação.
 - Configuração de GA4/GTM e domínio personalizado.
 - Confirmação do número comercial, horários de contato e dados institucionais.
 

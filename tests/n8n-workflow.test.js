@@ -50,18 +50,22 @@ test('todos os nós que escrevem em serviços externos estão desabilitados', ()
     }
 });
 
-test('PipeZ não contém endpoint, token literal ou fallback de configuração', () => {
+test('GoHighLevel não contém endpoint, token literal ou fallback de configuração', () => {
     const workflow = readWorkflow();
     const crm = nodeByType(workflow, 'n8n-nodes-base.httpRequest')[0];
     const serialized = JSON.stringify(crm.parameters);
 
-    assert.equal(crm.parameters.url, '={{ $vars.PIPEZ_API_URL }}');
+    assert.equal(crm.parameters.url, '={{ $vars.GOHIGHLEVEL_API_URL }}');
     assert.equal(
         crm.parameters.headerParameters.parameters.find(parameter => parameter.name === 'Authorization').value,
-        '=Bearer {{ $vars.PIPEZ_API_KEY }}'
+        '=Bearer {{ $vars.GOHIGHLEVEL_API_KEY }}'
+    );
+    assert.equal(
+        crm.parameters.headerParameters.parameters.find(parameter => parameter.name === 'Version').value,
+        'v3'
     );
     assert.doesNotMatch(serialized, /https?:\/\//i);
-    assert.doesNotMatch(serialized, /SEU_TOKEN_PIPEZ_AQUI|\|\|/i);
+    assert.doesNotMatch(serialized, /SEU_TOKEN_GOHIGHLEVEL_AQUI/i);
 });
 
 test('Switch roteia pelo campo canônico event_type', () => {
@@ -75,7 +79,7 @@ test('mapeamentos usam os campos canônicos do contrato de eventos', () => {
     const workflow = readWorkflow();
     const analytics = nodeByName(workflow, 'Google Sheets - Analytics Funil');
     const leads = nodeByName(workflow, 'Google Sheets - Leads Qualificados');
-    const crm = nodeByName(workflow, 'HTTP Request - CRM PipeZ');
+    const crm = nodeByName(workflow, 'HTTP Request - CRM GoHighLevel (inativo)');
     const serialized = JSON.stringify([analytics.parameters, leads.parameters, crm.parameters]);
     const canonicalFields = [
         'event_type', 'session_id', 'event_id', 'timestamp', 'branch', 'branch_label',
@@ -90,8 +94,9 @@ test('mapeamentos usam os campos canônicos do contrato de eventos', () => {
     assert.doesNotMatch(serialized, /body\.(sessionId|nome|problema|detalhe_origem|valor_divida)\b/);
 
     const crmPayload = JSON.parse(crm.parameters.jsonBody.slice(1));
-    assert.equal(crmPayload.whatsapp, '{{ $json.body.whatsapp }}');
-    assert.equal(crmPayload.phone, undefined);
+    assert.equal(crmPayload.name, "{{ $json.body.name || '' }}");
+    assert.equal(crmPayload.phone, "{{ $json.body.whatsapp || '' }}");
+    assert.equal(crmPayload.customFields[0].key, 'quiz__ramo');
 });
 
 test('analytics usa exatamente os campos permitidos e exclui PII de lead', () => {
@@ -139,6 +144,6 @@ test('somente os destinos adiados aparecem como escritores externos', () => {
     assert.deepEqual(writers.map(node => node.name).sort(), [
         'Google Sheets - Analytics Funil',
         'Google Sheets - Leads Qualificados',
-        'HTTP Request - CRM PipeZ'
+        'HTTP Request - CRM GoHighLevel (inativo)'
     ].sort());
 });

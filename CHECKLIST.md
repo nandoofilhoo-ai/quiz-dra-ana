@@ -8,7 +8,8 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 
 - [x] Visual aprovado: `Sculpted Bordeaux`.
 - [x] Laudo fora da V1: sem oferta, preço, caminho de contratação ou coleta associada.
-- [~] CRM, GA4/GTM e domínio em standby até que acessos e definições estejam disponíveis.
+- [~] Stack de CRM definida: GoHighLevel; subconta, pipeline e estrutura inicial do quiz auditados/configurados; teste sintético concluído, faltando credencial segura, IDs finais dos campos e validação de produção.
+- [~] GA4/GTM e domínio em standby até que acessos e definições estejam disponíveis.
 - [x] Nomenclaturas consolidadas no fluxo: `Financiamento imobiliário`, `Golpe PIX de falsa central`, `Residente no exterior` e `Quero investir no Brasil`.
 - [x] Ordem das categorias atualizada conforme alinhamento de 06/11; ramo `Crédito Rural` adicionado conforme as sete perguntas de 12/11, sem corte comercial não confirmado.
 - [x] Ramo de processo reduzido a meio de comunicação, valor cobrado e bens em risco; bens permitem seleção múltipla.
@@ -30,15 +31,29 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 
 - [!] Conta ManyChat não auditável/configurável enquanto o token disponibilizado retornar HTTP 401. A API pública também não cria gatilhos ou fluxos visuais do Instagram; a configuração depende da interface e de acesso administrativo válido.
 - [x] `n8n_workflow.json` revisado como template local inativo: nós de escrita desabilitados, incluindo o nó CRM, sem endpoint ou token literal.
-- [x] n8n remoto ativo e validado com eventos sintéticos nas abas `Analytics_Funil` e `Leads_Qualificados`; CRM permanece desabilitado.
+- [~] n8n remoto ativo e validado com eventos sintéticos nas abas `Analytics_Funil` e `Leads_Qualificados`; o upsert do CRM respondeu com sucesso a um lead sintético, mas a credencial ainda está no fluxo e precisa ser protegida.
 - [x] Envio de lead é enfileirado via `sendBeacon` antes do redirecionamento para o WhatsApp, com fallback `fetch`/`keepalive`.
 - [x] Mapeamento remoto das colunas do Google Sheets fixado explicitamente a partir de `body`, validado para analytics e lead sem PII real; as oito colunas operacionais de `Leads_Qualificados` são preenchidas.
-- [~] CRM adiado; não versionar tokens, credenciais, IDs privados ou placeholders que aparentem integração ativa.
+- [!] CRM GoHighLevel respondeu ao teste sintético, mas o token ainda está gravado no nó `Edit Fields`; mover para credencial segura antes de qualquer uso produtivo e não versionar tokens, credenciais ou IDs privados.
 - [~] GA4/GTM adiados; a telemetria futura deve seguir o contrato local sem PII.
 - [x] Deploy público na Vercel validado; domínio personalizado e link oficial definitivo permanecem pendentes.
 - [!] TikTok não configurado: acesso e permissões do canal ainda não foram disponibilizados.
 - [ ] Confirmar o número comercial antes de tratá-lo como definitivo ou publicar alterações.
 - [ ] Confirmar horários de contato e dados institucionais antes de exibi-los.
+
+### Integração CRM — GoHighLevel
+
+- [x] Stack definida: GoHighLevel.
+- [x] Confirmar acesso administrativo à subconta/localização correta.
+- [~] Pipeline existente auditado (Novo Lead, Qualificado, Follow Up etc.); responsável e regras de handoff comercial ainda não foram confirmados.
+- [~] Pasta `Quiz - Triagem Bancaria` e campos de contato para ramo, rótulo, urgência e faixa de valor criados; IDs/API mapping dos campos ainda precisam ser validados.
+- [x] Confirmar que somente `lead_submission` com consentimento será enviado ao CRM; `analytics` permanece fora do CRM e sem PII.
+- [~] Upsert de contato escolhido como regra de deduplicação; criação/atualização de oportunidade ainda depende do pipeline e do handoff confirmados.
+- [ ] Configurar a credencial e a integração segura no n8n fora do repositório.
+- [~] Nó remoto salvo com endpoint, headers e payload mínimo do GoHighLevel; teste sintético de upsert concluído e nó mantido ativo por solicitação, sem aprovação de produção.
+- [~] Teste sintético de lead válido concluído; permanecem casos dispensado, erro de autenticação, reprocessamento e duplicidade.
+- [ ] Validar no GoHighLevel o contato, os campos, as etiquetas e o responsável recebidos; oportunidade depende do handoff comercial.
+- [!] Nó mantido ativo por solicitação, mas a liberação produtiva depende da credencial segura e da validação final dos IDs dos campos.
 
 ## Frontend e triagem executável
 
@@ -98,3 +113,8 @@ Os termos abaixo só podem aparecer em histórico ou auditoria; não são requis
 | 2026-10-12 | Score e termômetro de urgência | Concluído | Score visual limitado a 75,3%–98,6% em barra semafórica de 0%–100%, marcador correspondente ao score, animação 0→valor sincronizada e título “Análise concluída” validados; não altera dispensa, payload ou promessa jurídica. |
 | 2026-10-12 | Copy da devolutiva final | Concluído | Tela informa o que será repassado ao especialista e remove a sugestão de realização de nova análise; chamada lateral atualizada para acompanhamento do especialista. |
 | 2026-10-15 | Integração n8n e Google Sheets | Concluído | Webhook remoto respondeu aos eventos sintéticos; `analytics` e `lead_submission` finalizaram com sucesso nas abas correspondentes; CRM permaneceu desabilitado. |
+| 2026-10-22 | Ajustes de abertura conforme feedback da cliente | Concluído | Chips `PF/PJ` removidos; entrada de aposentado/pensionista adicionada com vínculo pré-selecionado; rota de advogado parceiro criada com confirmação antes do contato; 33 testes direcionados passaram. |
+| 2026-10-20 | Definição da stack de CRM | Concluído | GoHighLevel confirmado; etapas de acesso, mapeamento, integração n8n, testes e ativação adicionadas ao checklist. |
+| 2026-10-22 | Preparação GHL e n8n | Em andamento | Subconta e pipeline auditados; pasta/campos do quiz criados no GHL; nó remoto salvo e desabilitado; credencial, IDs dos campos, teste sintético e ativação permanecem pendentes. |
+| 2026-10-22 | Teste sintético do upsert GHL | Em andamento | Payload do quiz resolvido sem `undefined`; GHL respondeu com criação de contato sintético; nó mantido ativo por solicitação, mas a credencial ainda precisa sair do `Edit Fields` e os IDs dos campos precisam ser validados. |
+| 2026-11-14 | Ordem das categorias e ramo Crédito Rural | Concluído | Ordem e perguntas aplicadas conforme as orientações de 06/11 e 12/11; suíte completa com 45 testes aprovada antes da publicação. |

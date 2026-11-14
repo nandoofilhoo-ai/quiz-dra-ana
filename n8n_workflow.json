@@ -156,7 +156,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $vars.PIPEZ_API_URL }}",
+        "url": "={{ $vars.GOHIGHLEVEL_API_URL }}",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -166,17 +166,21 @@
             },
             {
               "name": "Authorization",
-              "value": "=Bearer {{ $vars.PIPEZ_API_KEY }}"
+              "value": "=Bearer {{ $vars.GOHIGHLEVEL_API_KEY }}"
+            },
+            {
+              "name": "Version",
+              "value": "v3"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"event_type\": \"{{ $json.body.event_type }}\",\n  \"event_id\": \"{{ $json.body.event_id }}\",\n  \"session_id\": \"{{ $json.body.session_id }}\",\n  \"timestamp\": \"{{ $json.body.timestamp }}\",\n  \"branch\": \"{{ $json.body.branch }}\",\n  \"branch_label\": \"{{ $json.body.branch_label }}\",\n  \"urgent\": \"{{ $json.body.urgent }}\",\n  \"tags\": \"{{ $json.body.tags }}\",\n  \"value_range\": \"{{ $json.body.value_range }}\",\n  \"answers\": \"{{ $json.body.answers }}\",\n  \"utm_source\": \"{{ $json.body.utm_source }}\",\n  \"utm_medium\": \"{{ $json.body.utm_medium }}\",\n  \"utm_campaign\": \"{{ $json.body.utm_campaign }}\",\n  \"consent_version\": \"{{ $json.body.consent_version }}\",\n  \"consent_timestamp\": \"{{ $json.body.consent_timestamp }}\",\n  \"channel\": \"{{ $json.body.channel }}\",\n  \"channel_user_id\": \"{{ $json.body.channel_user_id }}\",\n  \"name\": \"{{ $json.body.name }}\",\n  \"whatsapp\": \"{{ $json.body.whatsapp }}\",\n  \"city\": \"{{ $json.body.city }}\",\n  \"state\": \"{{ $json.body.state }}\",\n  \"contact_period\": \"{{ $json.body.contact_period }}\",\n  \"destinationPhone\": \"5524992331416\",\n  \"advogada\": \"Dra. Ana Maria Magalhães\",\n  \"source\": \"Quiz Web Vercel\"\n}",
+        "jsonBody": "={\n  \"locationId\": \"{{ $vars.GOHIGHLEVEL_LOCATION_ID }}\",\n  \"name\": \"{{ $json.body.name || '' }}\",\n  \"phone\": \"{{ $json.body.whatsapp || '' }}\",\n  \"city\": \"{{ $json.body.city || '' }}\",\n  \"state\": \"{{ $json.body.state || '' }}\",\n  \"source\": \"Quiz web - Triagem Bancaria\",\n  \"customFields\": [\n    { \"key\": \"quiz__ramo\", \"fieldValue\": \"{{ $json.body.branch || '' }}\" },\n    { \"key\": \"quiz__rotulo_do_ramo\", \"fieldValue\": \"{{ $json.body.branch_label || '' }}\" },\n    { \"key\": \"quiz__urgente\", \"fieldValue\": \"{{ $json.body.urgent || '' }}\" },\n    { \"key\": \"quiz__faixa_de_valor\", \"fieldValue\": \"{{ $json.body.value_range || '' }}\" }\n  ]\n}",
         "options": {}
       },
-      "id": "node-pipez-crm-005",
-      "name": "HTTP Request - CRM PipeZ",
+      "id": "node-ghl-crm-005",
+      "name": "HTTP Request - CRM GoHighLevel (inativo)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
       "position": [
@@ -220,7 +224,7 @@
       "main": [
         [
           {
-            "node": "HTTP Request - CRM PipeZ",
+            "node": "HTTP Request - CRM GoHighLevel (inativo)",
             "type": "main",
             "index": 0
           }

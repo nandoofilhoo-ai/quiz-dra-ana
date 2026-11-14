@@ -1,6 +1,6 @@
 # Contrato local de eventos
 
-Status: contrato canônico para as próximas tarefas. O envio externo está ativo no webhook n8n validado; o CRM permanece desabilitado.
+Status: contrato canônico para as próximas tarefas. O envio externo está ativo no webhook n8n validado; o nó CRM GoHighLevel remoto respondeu a um teste sintético e foi mantido ativo por solicitação, mas a credencial segura, o mapeamento final e a validação de produção permanecem pendentes.
 
 ## Princípios
 
@@ -89,10 +89,11 @@ Assim, não existe uma regra geral de “pular o WhatsApp”: a exceção depend
 ## Endpoint e estado de ativação
 
 - Endpoint n8n: `https://dinastia-n8n-webhook.q4obno.easypanel.host/webhook/quiz-events`.
-- Estado atual: ativo e validado com eventos sintéticos nas abas `Analytics_Funil` e `Leads_Qualificados`; o CRM permanece desabilitado.
+- Estado atual: ativo e validado com eventos sintéticos nas abas `Analytics_Funil` e `Leads_Qualificados`; o upsert do CRM GoHighLevel respondeu com sucesso a um lead sintético. A liberação produtiva permanece pendente.
+- O destino CRM planejado é o GoHighLevel e deve receber somente `lead_submission` após consentimento; eventos `analytics` continuam destinados à telemetria sem PII.
 - No envio do formulário, o navegador enfileira o `lead_submission` com `sendBeacon` antes de redirecionar para o WhatsApp, permitindo a gravação mesmo que o titular abandone a conversa. Se o navegador não aceitar o beacon, usa `fetch` com `keepalive` como fallback.
 - Os nós remotos do Google Sheets usam mapeamento explícito dos campos de `body` para as colunas, não `autoMapInputData`, porque o webhook recebe um envelope com `headers`, `query` e `body`. Na aba `Leads_Qualificados`, o lead é consolidado nas colunas existentes `Data`, `Nome`, `WhatsApp`, `Problema`, `Detalhe_Origem`, `Faixa_Valor`, `Session_ID` e `Status`.
-- O workflow só poderá ser ativado depois de configurar a URL real, a chave por variável segura e os destinos aprovados.
+- O uso produtivo só poderá ser liberado depois de mover a chave para uma credencial segura, validar os IDs dos campos e aprovar os destinos.
 - URLs fictícias, tokens em código e fallbacks que aparentem funcionar não são permitidos.
 
 ## Rastreabilidade
