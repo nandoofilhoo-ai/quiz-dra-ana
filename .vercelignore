@@ -12,6 +12,8 @@ iframe_test.html
 .env.*
 video-frames/
 chat.md
+conversas/
+reuniões/
 *.docx
 *.mp4
 *.png

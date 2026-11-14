@@ -25,15 +25,18 @@ O ManyChat é a camada de aquisição e triagem social. As duas superfícies usa
 
 | Ramo técnico | Rótulo público | Público de referência |
 |---|---|---|
-| `processo` | Banco me processou | PF/PJ |
 | `empresa` | Empresa endividada | PJ |
+| `avalista` | Sócio ou avalista | PF/PJ |
+| `servidor` | Servidor de carreira | PF |
+| `aposentado` | Aposentado/pensionista | PF |
+| `imovel` | Financiamento imobiliário | PF/PJ |
+| `credito_rural` | Crédito Rural | PF/PJ rural |
+| `processo` | Banco me processou | PF/PJ |
 | `bloqueio` | Conta bloqueada | PF/PJ |
 | `recebiveis` | Recebíveis retidos | PJ |
-| `avalista` | Sócio ou avalista | PF/PJ |
-| `imovel` | Financiamento imobiliário | PF/PJ |
-| `servidor` | Servidor de carreira | PF |
 | `golpe` | Golpe PIX de falsa central | PF |
 | `exterior` | Residente no exterior | PF |
+| `parceria` | Advogado parceiro | Especial |
 | `outro` | Meu caso é outro | PF/PJ |
 
 Uma alteração em uma superfície não atualiza automaticamente a outra; qualquer mudança deve atualizar a especificação e o contrato de eventos.

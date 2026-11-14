@@ -94,10 +94,12 @@ function loadFlow({ webhookUrl = null, fetchImpl = null, reducedMotion = true, r
     vm.createContext(sandbox);
     vm.runInContext(`${runtimeSource}\n;globalThis.__quiz = {
         FLOW, state, applyRules, finishBranch, renderQuestion, answerQuestion,
+        handleOptionSelect,
         showDismissal, showAnalysis, showQualifiedResult, handleLeadSubmit,
         toggleMultiSelect: typeof toggleMultiSelect === 'function' ? toggleMultiSelect : undefined,
         confirmMultiSelect: typeof confirmMultiSelect === 'function' ? confirmMultiSelect : undefined,
         getDismissalContent, isDismissedOutcome: typeof isDismissedOutcome === 'function' ? isDismissedOutcome : undefined,
+        showPartnerConfirmation: typeof showPartnerConfirmation === 'function' ? showPartnerConfirmation : undefined,
         updateUrgencyIndicator: typeof updateUrgencyIndicator === 'function' ? updateUrgencyIndicator : undefined,
         calculatePriorityScore: typeof calculatePriorityScore === 'function' ? calculatePriorityScore : undefined,
         animateScore: typeof animateScore === 'function' ? animateScore : undefined,
@@ -246,6 +248,84 @@ test('exterior usa a nomenclatura aprovada e mantém investimento em análise', 
     resetState(state, { branch: 'exterior', tags: ['exterior'] });
     finishBranch();
     assert.equal(state.outcome, 'qualificado');
+});
+
+test('aposentado ou pensionista entra no fluxo de servidor sem repetir o vínculo', () => {
+    const { api } = loadFlow();
+
+    assert.ok(api.FLOW.aposentado, 'a entrada de aposentado deve existir');
+    assert.equal(api.FLOW.aposentado.label, 'Aposentado/pensionista');
+    assert.equal(api.FLOW.aposentado.questions[0][0], 'Qual a faixa da renda bruta?');
+    assert.equal(api.FLOW.aposentado.questions.length, api.FLOW.servidor.questions.length - 1);
+});
+
+test('crédito rural segue as sete perguntas definidas e permite múltipla seleção', () => {
+    const { api, elements } = loadFlow();
+    const { FLOW, state, renderQuestion, toggleMultiSelect, confirmMultiSelect } = api;
+
+    assert.deepEqual(JSON.parse(JSON.stringify(FLOW.credito_rural.questions.map(([question, options]) => [question, options.map(([label]) => label)]))), [
+        ['Como você atua na atividade rural?', ['Produtor(a) rural pessoa física', 'Produtor(a) rural com empresa (PJ)', 'Arrendatário(a) / parceiro(a) rural', 'Não atuo na atividade rural']],
+        ['Qual o faturamento bruto anual da atividade?', ['Até R$ 500 mil', 'R$ 500 mil a R$ 2 milhões', 'R$ 2 milhões a R$ 10 milhões', 'Acima de R$ 10 milhões']],
+        ['Qual o valor total aproximado das suas dívidas?', ['Até R$ 300 mil', 'R$ 300 mil a R$ 1 milhão', 'R$ 1 milhão a R$ 5 milhões', 'Acima de R$ 5 milhões']],
+        ['Que tipo de dívida você tem?', ['Custeio', 'Investimento (máquinas, estrutura, terra)', 'CPR', 'Dívida com trading, revenda ou cooperativa', 'Empréstimo bancário comum / capital de giro']],
+        ['O que causou a dificuldade de pagamento?', ['Frustração de safra (clima, praga, doença no rebanho)', 'Queda no preço ou dificuldade de vender a produção', 'Alta no custo dos insumos', 'Juros e encargos altos demais']],
+        ['Em que situação está a dívida hoje?', ['Em dia, mas não vou conseguir pagar a próxima parcela', 'Parcelas vencidas, sem cobrança judicial', 'Pedi prorrogação e o banco negou', 'Execução, notificação de consolidação do imóvel ou leilão marcado']],
+        ['A sua propriedade ou a sua safra estão dadas em garantia?', ['Sim, a propriedade (hipoteca ou alienação fiduciária)', 'Sim, a safra, o rebanho ou as máquinas (penhor)', 'Não', 'Não sei informar']]
+    ]);
+    assert.equal(FLOW.credito_rural.questions[3][2].multiple, true);
+    assert.equal(FLOW.credito_rural.questions[4][2].multiple, true);
+
+    resetState(state, { branch: 'credito_rural', tags: ['credito_rural'], questionIndex: 3 });
+    renderQuestion();
+    assert.match(elements.get('step2Options').innerHTML, /type="checkbox"/);
+    toggleMultiSelect('Custeio', 'custeio', true);
+    confirmMultiSelect();
+    renderQuestion();
+    toggleMultiSelect('Juros e encargos altos demais', 'juros_altos', true);
+    confirmMultiSelect();
+
+    assert.deepEqual(JSON.parse(JSON.stringify(state.answers.map(answer => answer.value))), [['custeio'], ['juros_altos']]);
+    assert.equal(state.questionIndex, 5);
+});
+
+test('crédito rural não cria corte por faturamento ou valor da dívida', () => {
+    const { api } = loadFlow();
+    const { state, applyRules, finishBranch, isDismissedOutcome } = api;
+
+    resetState(state, { branch: 'credito_rural', tags: ['credito_rural'] });
+    applyRules('credito_rural', 1, 'acima_10_milhoes', 'Acima de R$ 10 milhões');
+    applyRules('credito_rural', 2, 'acima_5_milhoes', 'Acima de R$ 5 milhões');
+    finishBranch();
+
+    assert.equal(state.outcome, 'qualificado');
+    assert.equal(state.urgent, false);
+    assert.equal(state.tags.includes('urgente'), false);
+    assert.equal(isDismissedOutcome(state.outcome), false);
+});
+
+test('quem não atua na atividade rural retorna às categorias sem ser desqualificado nem coletar contato', () => {
+    const { api, getElement } = loadFlow();
+    const { state, handleOptionSelect, answerQuestion } = api;
+
+    handleOptionSelect(1, 'Crédito Rural', 'credito_rural');
+    answerQuestion('Não atuo na atividade rural', 'nao_atuo');
+
+    assert.equal(state.branch, null);
+    assert.equal(state.outcome, null);
+    assert.deepEqual(JSON.parse(JSON.stringify(state.answers)), []);
+    assert.match(getElement('step1Help').textContent, /voltada a quem atua na atividade rural/i);
+    assert.equal(getElement('leadForm').hidden, true);
+});
+
+test('parceria exige confirmação e não inicia a triagem jurídica', () => {
+    const { api, getElement } = loadFlow();
+
+    assert.equal(typeof api.showPartnerConfirmation, 'function');
+    api.handleOptionSelect(1, 'Sou advogado e quero indicar clientes/parceria', 'parceria');
+
+    assert.equal(api.state.branch, null);
+    assert.equal(getElement('partnerStep').hidden, false);
+    assert.equal(getElement('progressWrap').style.display, 'none');
 });
 
 test('faixas de valor registram contexto sem criar dispensa ou caminho de laudo', () => {

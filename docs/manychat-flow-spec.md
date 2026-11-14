@@ -12,15 +12,18 @@ Pergunta inicial: “O que está acontecendo com você? Se for mais de uma coisa
 
 | Botão | Ramo | Etiqueta base |
 |---|---|---|
-| Banco me processou | `processo` | `processo` |
 | Empresa endividada | `empresa` | `empresa` |
+| Sócio ou avalista | `avalista` | `avalista` |
+| Servidor de carreira | `servidor` | `servidor` |
+| Aposentado/pensionista | `aposentado` | `aposentado` |
+| Financiamento imobiliário | `imovel` | `imovel` |
+| Crédito Rural | `credito_rural` | `credito_rural` |
+| Banco me processou | `processo` | `processo` |
 | Conta bloqueada | `bloqueio` | `bloqueio` |
 | Recebíveis retidos | `recebiveis` | `recebiveis` |
-| Sócio ou avalista | `avalista` | `avalista` |
-| Financiamento imobiliário | `imovel` | `imovel` |
-| Servidor de carreira | `servidor` | `servidor` |
 | Golpe PIX de falsa central | `golpe` | `golpe` |
 | Residente no exterior | `exterior` | `exterior` |
+| Advogado parceiro | `parceria` | `parceria` |
 | Meu caso é outro | `outro` | `outro` |
 
 ## Regras gerais
@@ -34,6 +37,7 @@ Pergunta inicial: “O que está acontecendo com você? Se for mais de uma coisa
 - O atendimento humano avalia documentos, honorários e contratação.
 - O consentimento LGPD aparece antes de nome, WhatsApp, cidade, estado e preferência de contato.
 - Faixas de valor registram contexto e priorização; não são corte automático de atendimento.
+- A opção `parceria` abre somente uma tela de confirmação antes de qualquer redirecionamento e não coleta lead de triagem.
 
 ## Ramos
 
@@ -96,16 +100,34 @@ Abrange tanto quem está inadimplente quanto quem ainda está adimplente, mas te
 
 Cartório, leilão ou imóvel já leiloado pode marcar urgência. A faixa não é corte automático.
 
-### 7. Servidor de carreira
+### 7. Crédito Rural
 
-1. Qual o vínculo? — federal; estadual; municipal; militar; aposentado/pensionista; não sei.
+1. Como você atua na atividade rural? — produtor(a) rural pessoa física; produtor(a) rural com empresa (PJ); arrendatário(a)/parceiro(a) rural; não atuo na atividade rural.
+2. Qual o faturamento bruto anual da atividade? — até R$ 500 mil; R$ 500 mil a R$ 2 milhões; R$ 2 milhões a R$ 10 milhões; acima de R$ 10 milhões.
+3. Qual o valor total aproximado das suas dívidas? — até R$ 300 mil; R$ 300 mil a R$ 1 milhão; R$ 1 milhão a R$ 5 milhões; acima de R$ 5 milhões.
+4. Que tipo de dívida você tem? — custeio; investimento (máquinas, estrutura, terra); CPR; dívida com trading, revenda ou cooperativa; empréstimo bancário comum/capital de giro. Permitir múltipla seleção.
+5. O que causou a dificuldade de pagamento? — frustração de safra (clima, praga, doença no rebanho); queda no preço ou dificuldade de vender a produção; alta no custo dos insumos; juros e encargos altos demais. Permitir múltipla seleção.
+6. Em que situação está a dívida hoje? — em dia, mas não vou conseguir pagar a próxima parcela; parcelas vencidas, sem cobrança judicial; pedi prorrogação e o banco negou; execução, notificação de consolidação do imóvel ou leilão marcado.
+7. A sua propriedade ou a sua safra estão dadas em garantia? — sim, a propriedade (hipoteca ou alienação fiduciária); sim, a safra, o rebanho ou as máquinas (penhor); não; não sei informar.
+
+“Não atuo na atividade rural” retorna à lista de categorias com orientação neutra para escolher o ramo correspondente; não é uma desqualificação e não coleta contato. Faturamento e valor da dívida são registrados somente como contexto: não criam corte ou urgência automática.
+
+### 8. Servidor de carreira
+
+1. Qual o vínculo? — federal; estadual; municipal; militar; não sei.
 2. Qual a faixa da renda bruta? — faixas de renda; não sei.
 3. Qual a dívida principal? — consignado; débito em conta; cartão consignado; cartão/cheque especial; várias; não sei.
 4. Há quanto tempo existem empréstimos/refinanciamentos? — faixas de tempo; não sei.
 
 O ramo segue para análise sem oferta de laudo. Não criar corte automático ou promessa a partir de renda/tempo enquanto a regra comercial não estiver confirmada.
 
-### 8. Golpe PIX de falsa central
+### 8A. Aposentado/pensionista
+
+A entrada `aposentado` registra o vínculo como aposentado/pensionista e segue pelas mesmas perguntas de renda, dívida principal e tempo de empréstimos do ramo `servidor`, sem repetir a pergunta de vínculo.
+
+O ramo segue para análise sem corte automático por renda, idade ou tempo de contratação.
+
+### 9. Golpe PIX de falsa central
 
 1. Como aconteceu? — ligação falsa com PIX; instalação de aplicativo; empréstimo na ligação; não sei.
 2. Qual a faixa do prejuízo? — faixa de valor; não sei.
@@ -115,20 +137,24 @@ O ramo segue para análise sem oferta de laudo. Não criar corte automático ou 
 
 Somente a falsa central com PIX está no escopo. Outro tipo de golpe recebe orientação geral de boletim, contestação, Banco Central ou Procon e é dispensado sem captura de contato. “Devolveu tudo” recebe orientação de que não há prejuízo pendente e opção de refazer. Últimos dias podem marcar urgência. Não há oferta de laudo.
 
-### 9. Residente no exterior
+### 10. Residente no exterior
 
 1. Qual é a situação? — tenho conta ou dívida no Brasil; quero investir no Brasil; imóvel no Brasil; outro assunto bancário; não sei.
 2. Existe bloqueio, cobrança ou prazo? — sim; não; não sei.
 
 “Quero investir no Brasil” é a nomenclatura aprovada. “Não sei” segue para análise; não presumir elegibilidade comercial.
 
-### 10. Meu caso é outro
+### 11. Meu caso é outro
 
 1. O problema envolve — Dívida da empresa; Dívida pessoal; Outro assunto bancário.
 2. Existe processo, bloqueio ou prazo? — sim; não; não sei.
 3. Conte em uma ou duas frases o que está acontecendo. — texto livre.
 
 Não há dispensa automática; o relato segue para atendimento humano depois da devolutiva.
+
+### Rota especial: advogado parceiro
+
+A opção `parceria` (“Advogado parceiro”) não inicia a triagem bancária. Ela apresenta uma tela de confirmação com as alternativas `Confirmar e falar sobre parceria` e `Voltar às opções`. Não há captura de nome, telefone ou consentimento de lead nessa rota.
 
 ## Qualificação e dispensas
 

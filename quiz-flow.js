@@ -21,6 +21,7 @@ const ICONS = {
     phone: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.4 2.6a2 2 0 0 1-.6 1.8L7.6 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.8-.6l2.6.4a2 2 0 0 1 1.7 2z"/></svg>',
     globe: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
     service: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>',
+    rural: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V11M12 15C7.6 15 4 11.4 4 7c4.4 0 8 3.6 8 8ZM12 18c0-4.4 3.6-8 8-8 0 4.4-3.6 8-8 8ZM3 22h18"/></svg>',
     other: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.7 1.8c-.9.7-1.5 1.2-1.5 2.2M12 17h.01"/></svg>'
 };
 
@@ -101,10 +102,24 @@ const FLOW = {
         result: 'Suas respostas sobre as parcelas, os avisos e o financiamento serão repassadas ao especialista responsável.',
         docs: 'Contrato do financiamento e qualquer notificação recebida'
     },
+    credito_rural: {
+        label: 'Crédito Rural', type: 'empresa_ou_pessoa', icon: 'rural',
+        questions: [
+            ['Como você atua na atividade rural?', [['Produtor(a) rural pessoa física', 'produtor_pf'], ['Produtor(a) rural com empresa (PJ)', 'produtor_pj'], ['Arrendatário(a) / parceiro(a) rural', 'arrendatario_parceiro'], ['Não atuo na atividade rural', 'nao_atuo']]],
+            ['Qual o faturamento bruto anual da atividade?', [['Até R$ 500 mil', 'ate_500_mil'], ['R$ 500 mil a R$ 2 milhões', '500_mil_2_milhoes'], ['R$ 2 milhões a R$ 10 milhões', '2_10_milhoes'], ['Acima de R$ 10 milhões', 'acima_10_milhoes']]],
+            ['Qual o valor total aproximado das suas dívidas?', [['Até R$ 300 mil', 'ate_300_mil'], ['R$ 300 mil a R$ 1 milhão', '300_mil_1_milhao'], ['R$ 1 milhão a R$ 5 milhões', '1_5_milhoes'], ['Acima de R$ 5 milhões', 'acima_5_milhoes']]],
+            ['Que tipo de dívida você tem?', [['Custeio', 'custeio'], ['Investimento (máquinas, estrutura, terra)', 'investimento'], ['CPR', 'cpr'], ['Dívida com trading, revenda ou cooperativa', 'trading_revenda_cooperativa'], ['Empréstimo bancário comum / capital de giro', 'capital_giro']], { multiple: true, confirmLabel: 'Confirmar tipos de dívida' }],
+            ['O que causou a dificuldade de pagamento?', [['Frustração de safra (clima, praga, doença no rebanho)', 'frustracao_safra'], ['Queda no preço ou dificuldade de vender a produção', 'queda_preco_venda'], ['Alta no custo dos insumos', 'alta_insumos'], ['Juros e encargos altos demais', 'juros_altos']], { multiple: true, confirmLabel: 'Confirmar causas' }],
+            ['Em que situação está a dívida hoje?', [['Em dia, mas não vou conseguir pagar a próxima parcela', 'em_dia_sem_proxima_parcela'], ['Parcelas vencidas, sem cobrança judicial', 'vencidas_sem_cobranca_judicial'], ['Pedi prorrogação e o banco negou', 'prorrogacao_negada'], ['Execução, notificação de consolidação do imóvel ou leilão marcado', 'execucao_consolidacao_leilao']]],
+            ['A sua propriedade ou a sua safra estão dadas em garantia?', [['Sim, a propriedade (hipoteca ou alienação fiduciária)', 'propriedade_garantia'], ['Sim, a safra, o rebanho ou as máquinas (penhor)', 'safra_rebanho_maquinas_garantia'], ['Não', 'nao'], ['Não sei informar', 'nao_sei']]]
+        ],
+        result: 'Suas respostas sobre a atividade rural, as dívidas e as garantias serão repassadas ao especialista responsável.',
+        docs: 'Contratos das operações de crédito rural e documentos das garantias, se disponíveis'
+    },
     servidor: {
         label: 'Servidor de carreira', type: 'pessoa', icon: 'service',
         questions: [
-            ['Qual o vínculo?', [['Federal', 'federal'], ['Estadual', 'estadual'], ['Municipal', 'municipal'], ['Militar', 'militar'], ['Aposentado/pensionista', 'aposentado'], ['Não sei', 'nao_sei']]],
+            ['Qual o vínculo?', [['Federal', 'federal'], ['Estadual', 'estadual'], ['Municipal', 'municipal'], ['Militar', 'militar'], ['Não sei', 'nao_sei']]],
             ['Qual a faixa da renda bruta?', [['Até R$ 10 mil', 'ate_10'], ['R$ 10 a 20 mil', '10_20'], ['R$ 20 a 30 mil', '20_30'], ['Acima de R$ 30 mil', 'acima_30'], ['Não sei', 'nao_sei']]],
             ['Qual a dívida principal?', [['Consignado', 'consignado'], ['Débito em conta', 'conta'], ['Cartão consignado', 'cartao_consignado'], ['Cartão/cheque especial', 'cartao_cheque'], ['Várias', 'varias'], ['Não sei', 'nao_sei']]],
             ['Há quanto tempo existem empréstimos ou refinanciamentos?', [['Menos de 5 anos', 'menos_5'], ['5 a 10 anos', '5_10'], ['Mais de 10 anos', 'mais_10'], ['Não sei', 'nao_sei']]]
@@ -145,6 +160,14 @@ const FLOW = {
     }
 };
 
+FLOW.aposentado = {
+    ...FLOW.servidor,
+    label: 'Aposentado/pensionista',
+    entryAnswer: { question: 'Qual o vínculo?', answer: 'Aposentado/pensionista', value: 'aposentado' },
+    questions: FLOW.servidor.questions.slice(1),
+    result: 'Suas respostas sobre a renda, os empréstimos e as dívidas serão repassadas ao especialista responsável.'
+};
+
 const AUTHORITY_POINTS = {
     processo: ['Prazo judicial, fase do processo e bens em risco serão destacados', 'A comunicação recebida ajuda a contextualizar o caso', 'Contrato e documentos dos bens ou valores seguem como prioridades'],
     bloqueio: ['A origem do bloqueio será destacada', 'O impacto sobre conta, recebíveis ou salário será informado', 'Extrato e número do processo seguem com o relato'],
@@ -152,7 +175,9 @@ const AUTHORITY_POINTS = {
     empresa: ['Contratos bancários e garantias serão informados', 'O impacto da dívida sobre o caixa será destacado', 'A situação operacional da empresa compõe o encaminhamento'],
     avalista: ['Documentos assinados e garantias assumidas serão informados', 'Processo ou bloqueio podem exigir atenção prioritária', 'Contrato social e patrimônio em risco compõem o encaminhamento'],
     imovel: ['A etapa da cobrança será destacada', 'Cartório ou leilão podem exigir atenção prioritária', 'Contrato e avisos recebidos seguem com as informações'],
+    credito_rural: ['A atividade e as operações de crédito rural serão informadas', 'Os tipos de dívida e as causas relatadas serão organizados', 'As garantias mencionadas serão encaminhadas ao especialista'],
     servidor: ['Contracheque e histórico das dívidas serão informados', 'Cada operação relatada compõe o encaminhamento', 'A documentação contratual ajuda a contextualizar o caso'],
+    aposentado: ['A renda e o benefício informados serão destacados', 'Cada operação relatada compõe o encaminhamento', 'A documentação contratual ajuda a contextualizar o caso'],
     golpe: ['Data, dinâmica do golpe e resposta do banco serão informadas', 'Boletim, comprovantes e contestação seguem com o relato', 'A resposta do banco será destacada para o especialista'],
     exterior: ['O vínculo bancário com o Brasil será identificado', 'Bloqueios, cobranças e prazos serão destacados', 'Documentos da conta, dívida ou imóvel seguem com as informações'],
     outro: ['O relato e as respostas seguem para o especialista', 'Processo, bloqueio ou prazo podem definir a prioridade', 'Documentos disponíveis ajudam a contextualizar a situação']
@@ -186,7 +211,9 @@ function getSessionId() {
 }
 
 function handleOptionSelect(step, label, code) {
-    if (step === 1) startBranch(code, label);
+    if (step !== 1) return;
+    if (code === 'parceria') return showPartnerConfirmation();
+    startBranch(code, label);
 }
 
 function startBranch(code) {
@@ -194,7 +221,7 @@ function startBranch(code) {
     if (!FLOW[normalized]) return;
     state.branch = normalized;
     state.questionIndex = 0;
-    state.answers = [];
+    state.answers = FLOW[normalized].entryAnswer ? [FLOW[normalized].entryAnswer] : [];
     state.tags = [normalized];
     state.urgent = normalized === 'processo';
     state.personType = FLOW[normalized].type;
@@ -259,8 +286,13 @@ function confirmMultiSelect() {
 
 function answerQuestion(label, value) {
     const branch = FLOW[state.branch];
+    const currentQuestionIndex = state.questionIndex;
     state.answers.push({ question: branch.questions[state.questionIndex][0], answer: label, value });
     applyRules(state.branch, state.questionIndex, value, label);
+    if (branch === FLOW.credito_rural && currentQuestionIndex === 0 && value === 'nao_atuo') {
+        returnToCategoryOptions();
+        return;
+    }
     state.questionIndex += 1;
     if (isDismissedOutcome(state.outcome) || state.questionIndex >= branch.questions.length) {
         finishBranch();
@@ -268,6 +300,12 @@ function answerQuestion(label, value) {
     }
     renderQuestion();
     updateProgress();
+}
+
+function returnToCategoryOptions() {
+    restartQuiz();
+    const help = document.getElementById('step1Help');
+    if (help) help.textContent = 'A categoria Crédito Rural é voltada a quem atua na atividade rural. Escolha abaixo outra situação para seguir.';
 }
 
 function submitFreeText() {
@@ -383,6 +421,17 @@ function showDismissal(reason) {
     setContactVisibility(false);
     document.getElementById('progressWrap').style.display = 'none';
     transitionToStep(document.getElementById('disqualifiedStep'));
+}
+
+function showPartnerConfirmation() {
+    setContactVisibility(false);
+    document.getElementById('progressWrap').style.display = 'none';
+    transitionToStep(document.getElementById('partnerStep'));
+}
+
+function confirmPartnerSelection() {
+    const message = 'Olá! Sou advogado e quero indicar clientes ou falar sobre parceria.';
+    window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 function getAuthorityContent(branch, urgent) {
@@ -584,6 +633,8 @@ function restartQuiz() {
     clearInterval(state.analysisStatusTimer);
     Object.assign(state, { branch: null, questionIndex: 0, answers: [], tags: [], urgent: false, personType: null, valueCode: null, valueLabel: null, outcome: null, selectedOptions: [] });
     setContactVisibility(false);
+    const entryHelp = document.getElementById('step1Help');
+    if (entryHelp) entryHelp.textContent = 'Se for mais de uma coisa, escolha a mais urgente.';
     document.getElementById('progressWrap').style.display = 'block';
     document.getElementById('progressBar').style.width = '10%';
     transitionToStep(document.getElementById('step1'));

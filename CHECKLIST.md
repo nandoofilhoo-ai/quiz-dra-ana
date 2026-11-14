@@ -10,6 +10,7 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 - [x] Laudo fora da V1: sem oferta, preço, caminho de contratação ou coleta associada.
 - [~] CRM, GA4/GTM e domínio em standby até que acessos e definições estejam disponíveis.
 - [x] Nomenclaturas consolidadas no fluxo: `Financiamento imobiliário`, `Golpe PIX de falsa central`, `Residente no exterior` e `Quero investir no Brasil`.
+- [x] Ordem das categorias atualizada conforme alinhamento de 06/11; ramo `Crédito Rural` adicionado conforme as sete perguntas de 12/11, sem corte comercial não confirmado.
 - [x] Ramo de processo reduzido a meio de comunicação, valor cobrado e bens em risco; bens permitem seleção múltipla.
 - [x] Todo caso de `Banco me processou` é sinalizado como urgente; valor não produz dispensa automática.
 - [x] Origem fiscal ou trabalhista em `Conta bloqueada` recebe orientação fora do bancário, sem captura de contato.
@@ -44,7 +45,10 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 - [x] Aplicação standalone em `index.html`, `style.css` e `quiz-flow.js`.
 - [x] Fluxo inicial preserva `Conta bloqueada` e `Recebíveis retidos` como entradas separadas.
 - [x] Visual `Sculpted Bordeaux` fixado como padrão; seletor de apresentação removido.
-- [x] Opções iniciais em lista vertical com marcadores de público `PF`/`PJ`, alinhados à direita do cabeçalho no mobile.
+- [x] Opções iniciais em lista vertical, alinhadas ao cabeçalho no mobile e sem marcadores visuais de público.
+- [x] Marcadores visuais `PF`/`PJ` removidos da abertura; entradas `Aposentado/pensionista`, `Crédito Rural` e `Advogado parceiro` incluídas.
+- [x] A rota de advogado parceiro exige confirmação em tela própria, não inicia a triagem bancária e não coleta lead.
+- [x] Ramo `Crédito Rural` contém as sete perguntas aprovadas, seleção múltipla para tipos de dívida/causas e não cria corte ou urgência automática por faixas; opção “Não atuo” retorna às categorias sem coleta.
 - [x] Referências visíveis substituídas por “formulário”.
 - [x] Tela “Análise concluída” com score percentual de prioridade em uma casa decimal entre 75,3% e 98,6%, barra semafórica de 0% a 100%, marcador na posição correspondente ao score e animação sincronizada implementados.
 - [x] Tela final informa o repasse das respostas ao especialista e orienta deixar os documentos relacionados separados para o contato; chamadas a uma nova análise foram removidas dessa etapa.

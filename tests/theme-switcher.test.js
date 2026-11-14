@@ -50,31 +50,25 @@ test('fixa Sculpted de forma idempotente sem seletor ou query de apresentação'
     assert.doesNotMatch(themeStyles, /data-quiz-theme=['"](?:maison|monochrome|deco|atelier|soft|editorial|private|gallery|glass)['"]/i);
 });
 
-test('mantém as dez entradas verticais com o mapa público PF e PJ aprovado', () => {
-    const expected = {
-        processo: 'PF/PJ',
-        empresa: 'PJ',
-        bloqueio: 'PF/PJ',
-        recebiveis: 'PJ',
-        avalista: 'PF/PJ',
-        imovel: 'PF/PJ',
-        servidor: 'PF',
-        golpe: 'PF',
-        exterior: 'PF',
-        outro: 'PF/PJ'
-    };
-
-    for (const [branch, audience] of Object.entries(expected)) {
-        const option = new RegExp(`<button[^>]+data-branch="${branch}"[\\s\\S]*?data-audience="${audience.replace('/', '\\/')}"[\\s\\S]*?<\\/button>`, 'i');
-        assert.match(html, option, `${branch} deve exibir o marcador ${audience}`);
+test('mantém as entradas verticais sem poluição de público e inclui os novos caminhos', () => {
+    for (const branch of ['processo', 'empresa', 'bloqueio', 'recebiveis', 'avalista', 'imovel', 'servidor', 'golpe', 'exterior', 'outro', 'aposentado', 'parceria', 'credito_rural']) {
+        assert.match(html, new RegExp(`<button[^>]+data-branch="${branch}"[\\s\\S]*?<\\/button>`, 'i'), `${branch} deve aparecer como entrada`);
     }
 
+    const entryStart = html.indexOf('id="entryOptions"');
+    const entryEnd = html.indexOf('</section>', entryStart);
+    const entryMarkup = html.slice(entryStart, entryEnd);
+    const entryOrder = Array.from(entryMarkup.matchAll(/data-branch="([^"]+)"/g), match => match[1]);
+    assert.deepEqual(entryOrder, ['empresa', 'avalista', 'servidor', 'aposentado', 'imovel', 'credito_rural', 'processo', 'bloqueio', 'recebiveis', 'golpe', 'exterior', 'parceria', 'outro']);
+
     assert.match(styles, /\.entry-options\s*\{[^}]*grid-template-columns:\s*1fr\s*;/s);
-    assert.match(styles, /\.audience-chip\s*\{[^}]*white-space:\s*nowrap\s*;/s);
     assert.match(styles, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.entry-options \.opt\s*\{[^}]*grid-template-columns:\s*40px\s+minmax\(0,\s*1fr\)\s*;/s);
     assert.match(styles, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.entry-options \.opt-arrow\s*\{[^}]*display:\s*none\s*;/s);
     assert.match(styles, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.entry-options \.opt-heading\s*\{[^}]*flex-direction:\s*row[^}]*justify-content:\s*space-between[^}]*width:\s*100%/s);
     assert.match(styles, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.entry-options \.opt-heading strong\s*\{[^}]*flex:\s*1\s+1\s+auto[^}]*min-width:\s*0/s);
+    assert.doesNotMatch(html, /audience-chip|data-audience=/i);
+    assert.match(html, /<strong>Advogado parceiro<\/strong>/i);
+    assert.match(html, /id="partnerStep"[\s\S]*?id="partnerConfirmTitle"[\s\S]*?id="partnerConfirmLead"/i);
 });
 
 test('protege a contenção horizontal do Sculpted no mobile', () => {

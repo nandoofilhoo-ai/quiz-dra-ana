@@ -97,4 +97,4 @@ Assim, não existe uma regra geral de “pular o WhatsApp”: a exceção depend
 
 ## Rastreabilidade
 
-Os nomes canônicos de `branch` são: `processo`, `empresa`, `bloqueio`, `recebiveis`, `avalista`, `imovel`, `servidor`, `golpe`, `exterior` e `outro`. Os rótulos públicos correspondentes ficam na especificação ManyChat.
+Os nomes canônicos de `branch` usados na triagem são: `processo`, `empresa`, `bloqueio`, `recebiveis`, `avalista`, `imovel`, `credito_rural`, `servidor`, `aposentado`, `golpe`, `exterior` e `outro`. A rota especial `parceria` não coleta lead nem envia um `lead_submission`. Os rótulos públicos correspondentes ficam na especificação ManyChat.
