@@ -2551,6 +2551,12 @@ body {
     background: var(--burgundy);
     color: var(--gold-bright);
 }
+.brand-crest img {
+    display: block;
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+}
 .opt,
 .opt:nth-child(n) {
     --tone: var(--burgundy);

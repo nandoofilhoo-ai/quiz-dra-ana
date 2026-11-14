@@ -81,6 +81,16 @@ test('protege a contenção horizontal do Sculpted no mobile', () => {
     assert.match(mobileBlock, /\.opt-txt\s*\{[^}]*overflow-wrap:\s*anywhere/s);
 });
 
+test('usa a logo oficial no emblema lateral sem distorcer a imagem', () => {
+    const crest = html.match(/<div class="brand-crest"[^>]*>([\s\S]*?)<\/div>/i)?.[1] || '';
+    const logoPath = path.join(root, 'imagens', 'logo-am.webp');
+
+    assert.ok(fs.existsSync(logoPath), 'o arquivo da logo deve existir');
+    assert.match(crest, /<img[^>]+src="\/imagens\/logo-am\.webp"[^>]*alt=""/i);
+    assert.doesNotMatch(crest, /<svg\b/i, 'o emblema genérico não deve continuar no cabeçalho');
+    assert.match(styles, /\.brand-crest\s+img\s*\{[^}]*object-fit:\s*contain/s);
+});
+
 test('não mascara nem trunca a cópia dos cards no mobile', () => {
     const mobileBlock = themeStyles.match(/@media\s*\(max-width:\s*860px\)[\s\S]*?(?=@media\s*\(max-width:\s*600px\)|$)/)?.[0] || '';
     const narrowBlock = themeStyles.match(/@media\s*\(max-width:\s*600px\)[\s\S]*?(?=@media\s*\(prefers-reduced-motion|$)/)?.[0] || '';
