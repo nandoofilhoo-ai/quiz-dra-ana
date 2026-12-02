@@ -118,3 +118,6 @@ Os termos abaixo só podem aparecer em histórico ou auditoria; não são requis
 | 2026-10-22 | Preparação GHL e n8n | Em andamento | Subconta e pipeline auditados; pasta/campos do quiz criados no GHL; nó remoto salvo e desabilitado; credencial, IDs dos campos, teste sintético e ativação permanecem pendentes. |
 | 2026-10-22 | Teste sintético do upsert GHL | Em andamento | Payload do quiz resolvido sem `undefined`; GHL respondeu com criação de contato sintético; nó mantido ativo por solicitação, mas a credencial ainda precisa sair do `Edit Fields` e os IDs dos campos precisam ser validados. |
 | 2026-11-14 | Ordem das categorias e ramo Crédito Rural | Concluído | Ordem e perguntas aplicadas conforme as orientações de 06/11 e 12/11; suíte completa com 45 testes aprovada antes da publicação. |
+| 2026-11-30 | Carrossel automático de fotos na lateral | Concluído | Quatro fotos alternam a cada 5 segundos com crossfade de 900 ms e enquadramento ajustado por imagem; preview publicado na Vercel e protegido por autenticação. |
+
+| 2026-12-02 | Ajuste da foto lateral conforme retorno da cliente | Em andamento | Foto do blazer branco aplicada em uma única imagem estática e centralizada, com degradê vinho; falta validar o novo preview e seu acesso público. |
