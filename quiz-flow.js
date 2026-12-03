@@ -635,7 +635,7 @@ function restartQuiz() {
     setContactVisibility(false);
     const entryHelp = document.getElementById('step1Help');
     if (entryHelp) entryHelp.textContent = 'Se for mais de uma coisa, escolha a mais urgente.';
-    document.getElementById('progressWrap').style.display = 'block';
+    document.getElementById('progressWrap').style.display = '';
     document.getElementById('progressBar').style.width = '10%';
     transitionToStep(document.getElementById('step1'));
 }
