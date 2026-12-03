@@ -121,3 +121,4 @@ Os termos abaixo só podem aparecer em histórico ou auditoria; não são requis
 | 2026-11-30 | Carrossel automático de fotos na lateral | Concluído | Quatro fotos alternam a cada 5 segundos com crossfade de 900 ms e enquadramento ajustado por imagem; preview publicado na Vercel e protegido por autenticação. |
 
 | 2026-12-02 | Ajuste da foto lateral conforme retorno da cliente | Em andamento | Foto do blazer branco aplicada em uma única imagem estática e centralizada, com degradê vinho; falta validar o novo preview e seu acesso público. |
+| 2026-12-03 | Reposicionamento da foto lateral conforme novo retorno | Aguardando aprovação | Retrato na parte superior, textos abaixo sobre degradê vinho, sem sobrepor o rosto; preview da branch atualizado para nova revisão. |

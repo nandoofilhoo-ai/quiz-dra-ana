@@ -117,11 +117,13 @@ html[data-quiz-theme="sculpted"] .aside {
 html[data-quiz-theme="sculpted"] .aside-portrait {
     position: absolute;
     z-index: 0;
-    inset: 0;
+    top: 0;
+    right: 0;
+    left: 0;
     width: 100%;
-    height: 100%;
+    height: 60%;
     object-fit: cover;
-    object-position: center 34%;
+    object-position: center top;
 }
 
 html[data-quiz-theme="sculpted"] .aside::before {
@@ -130,9 +132,9 @@ html[data-quiz-theme="sculpted"] .aside::before {
     z-index: 1;
     inset: 0;
     background:
-        radial-gradient(ellipse at 52% 30%, rgba(139, 40, 64, 0.12), transparent 46%),
-        linear-gradient(180deg, rgba(59, 17, 25, 0.06) 0%, rgba(59, 17, 25, 0.42) 46%, rgba(59, 17, 25, 0.96) 100%),
-        linear-gradient(90deg, rgba(59, 17, 25, 0.08), rgba(59, 17, 25, 0.28));
+        radial-gradient(ellipse at 52% 24%, rgba(139, 40, 64, 0.08), transparent 44%),
+        linear-gradient(180deg, rgba(59, 17, 25, 0.02) 0%, rgba(59, 17, 25, 0.06) 20%, rgba(59, 17, 25, 0.34) 30%, rgba(59, 17, 25, 0.78) 42%, rgba(59, 17, 25, 0.98) 58%, #3b1119 100%),
+        linear-gradient(90deg, rgba(59, 17, 25, 0.04), rgba(59, 17, 25, 0.22));
     pointer-events: none;
 }
 
@@ -150,11 +152,10 @@ html[data-quiz-theme="sculpted"] .aside::after {
     pointer-events: none;
 }
 
-html[data-quiz-theme="sculpted"] .brand,
-html[data-quiz-theme="sculpted"] .aside-main,
-html[data-quiz-theme="sculpted"] .aside-foot {
+html[data-quiz-theme="sculpted"] .aside-copy {
     position: relative;
     z-index: 3;
+    margin-top: auto;
 }
 
 html[data-quiz-theme="sculpted"] .aside {
@@ -208,8 +209,8 @@ html[data-quiz-theme="sculpted"] .brand-tag {
 }
 
 html[data-quiz-theme="sculpted"] .aside-main {
-    margin: auto 0;
-    padding-block: 3rem 2rem;
+    margin: 1.4rem 0 0;
+    padding-block: 1.4rem 0;
 }
 
 html[data-quiz-theme="sculpted"] .aside .eyebrow {
@@ -307,6 +308,7 @@ html[data-quiz-theme="sculpted"] .aside-signals span {
 }
 
 html[data-quiz-theme="sculpted"] .aside-foot {
+    margin-top: 1.2rem;
     font-size: 0.74rem;
     line-height: 1.5;
 }
