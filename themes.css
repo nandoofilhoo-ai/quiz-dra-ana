@@ -825,6 +825,8 @@ html[data-quiz-theme="sculpted"] .foot {
     }
 }
 
+
+
 @media (prefers-reduced-motion: reduce) {
     html[data-quiz-theme="sculpted"] *,
     html[data-quiz-theme="sculpted"] *::before,
@@ -1355,5 +1357,301 @@ html[data-quiz-theme="sculpted"] #quizContainer:has(#step1.active) .foot {
 
     html[data-quiz-theme="sculpted"] #quizContainer:has(#step1.active) .foot {
         padding: 0.7rem 1rem 1rem;
+    }
+}
+
+/* Full-bleed canvas and stable portrait framing. */
+html {
+    background: #25070e;
+}
+
+html[data-quiz-theme="sculpted"] body {
+    display: block;
+    min-height: 100dvh;
+    padding: 0;
+    background: #25070e;
+}
+
+html[data-quiz-theme="sculpted"] {
+    scrollbar-color: #86515a #25070e;
+    scrollbar-width: thin;
+}
+
+html[data-quiz-theme="sculpted"] ::-webkit-scrollbar {
+    width: 0.65rem;
+    height: 0.65rem;
+}
+
+html[data-quiz-theme="sculpted"] ::-webkit-scrollbar-track {
+    background: #25070e;
+}
+
+html[data-quiz-theme="sculpted"] ::-webkit-scrollbar-thumb {
+    border: 2px solid #25070e;
+    border-radius: 999px;
+    background: rgba(220, 184, 120, 0.42);
+}
+
+html[data-quiz-theme="sculpted"] ::-webkit-scrollbar-thumb:hover {
+    background: #d5b36f;
+}
+
+html[data-quiz-theme="sculpted"] .stage {
+    min-height: 100dvh;
+    padding: clamp(1rem, 2.8vw, 2.5rem);
+    background: #25070e;
+}
+
+html[data-quiz-theme="sculpted"] .shell {
+    gap: clamp(0.75rem, 1.25vw, 1.1rem);
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html[data-quiz-theme="sculpted"] .shell::before {
+    display: none;
+}
+
+html[data-quiz-theme="sculpted"] .aside {
+    border: 1px solid rgba(220, 184, 120, 0.3);
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 50px rgba(12, 0, 4, 0.24);
+}
+
+html[data-quiz-theme="sculpted"] .aside-portrait {
+    inset: 0 0 auto;
+    height: clamp(34rem, 58vh, 48rem);
+    object-position: center 26%;
+}
+
+html[data-quiz-theme="sculpted"] .brand-crest {
+    width: 3.35rem;
+    height: 3.35rem;
+    flex-basis: 3.35rem;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html[data-quiz-theme="sculpted"] .brand-crest img {
+    width: 100%;
+    height: 100%;
+}
+
+html[data-quiz-theme="sculpted"] .card {
+    overflow: hidden;
+    border: 1px solid rgba(220, 184, 120, 0.28);
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 50px rgba(12, 0, 4, 0.24);
+    transition: background-color 360ms ease, color 360ms ease;
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options {
+    gap: 0.45rem;
+    border: 0;
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt,
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt:nth-child(n) {
+    min-height: 4.5rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgba(219, 184, 126, 0.11);
+    border-radius: 1rem;
+    background: #3b0d17;
+    box-shadow: 0 3px 12px rgba(12, 0, 4, 0.08);
+    transition: background-color 220ms ease, border-color 220ms ease, box-shadow 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt:nth-child(even) {
+    background: #4a1722;
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt:hover {
+    border-color: rgba(219, 184, 126, 0.42);
+    background: #57212d;
+    box-shadow: 0 10px 24px rgba(12, 0, 4, 0.2);
+    transform: translateY(-2px);
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt:active {
+    transform: translateY(0) scale(0.995);
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt-ico {
+    width: 2.35rem;
+    height: 2.35rem;
+    flex-basis: 2.35rem;
+    border: 1px solid rgba(219, 184, 126, 0.28);
+    border-radius: 0.8rem;
+    background: rgba(220, 184, 120, 0.08);
+    color: #e1c27e;
+    counter-increment: none;
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt-ico svg {
+    display: block;
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt-ico::before {
+    content: none;
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt-arrow,
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt:hover .opt-arrow {
+    border: 0;
+    color: rgba(240, 210, 143, 0.84);
+    font-size: 1rem;
+    transition: color 220ms ease, transform 220ms ease;
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt:hover .opt-arrow {
+    color: #f0d28f;
+    transform: translateX(3px);
+}
+
+html[data-quiz-theme="sculpted"] :is(.opt, .cta-btn, .free-submit, .btn-restart, .back-btn, .field input, .field select, .free-response textarea, .authority-card, .disq-box, .partner-confirmation-card) {
+    border-radius: 1rem;
+}
+
+html[data-quiz-theme="sculpted"] :is(.opt, .cta-btn, .free-submit, .btn-restart, .back-btn, .field input, .field select, .free-response textarea):focus-visible {
+    outline: 3px solid rgba(240, 210, 143, 0.9);
+    outline-offset: 3px;
+}
+
+/* Cross-fade the outgoing and incoming question without a blank frame. */
+html[data-quiz-theme="sculpted"] .quiz-step {
+    transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-quiz-theme="sculpted"] .quiz-step.active {
+    animation: none;
+}
+
+html[data-quiz-theme="sculpted"] .quiz-step.active .opt {
+    animation: none;
+}
+
+html[data-quiz-theme="sculpted"] .quiz-step.is-leaving {
+    display: block;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-0.35rem);
+    animation: none;
+}
+
+html[data-quiz-theme="sculpted"] .quiz-step.is-entering {
+    display: block;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.55rem);
+    animation: none;
+}
+
+html[data-quiz-theme="sculpted"] .quiz-step.is-entering.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html[data-quiz-theme="sculpted"] .body:has(.quiz-step.is-entering) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-quiz-theme="sculpted"] .body:has(.quiz-step.is-entering) > .quiz-step:is(.active, .is-leaving, .is-entering) {
+    grid-area: 1 / 1;
+    width: 100%;
+}
+
+@media (max-width: 980px) {
+    html[data-quiz-theme="sculpted"] .stage {
+        padding: 0.75rem;
+    }
+
+    html[data-quiz-theme="sculpted"] .shell {
+        min-height: 100dvh;
+        gap: 0.75rem;
+    }
+
+    html[data-quiz-theme="sculpted"] .aside {
+        min-height: 18rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid rgba(220, 184, 120, 0.3);
+        border-radius: 1.35rem;
+    }
+
+    html[data-quiz-theme="sculpted"] .aside-portrait {
+        height: 15rem;
+        object-position: center 28%;
+    }
+
+    html[data-quiz-theme="sculpted"] .card {
+        min-height: calc(100dvh - 19rem);
+        border-radius: 1.35rem;
+    }
+}
+
+@media (max-width: 600px) {
+    html[data-quiz-theme="sculpted"] .stage {
+        padding: 0.45rem;
+    }
+
+    html[data-quiz-theme="sculpted"] .aside,
+    html[data-quiz-theme="sculpted"] .aside-copy {
+        min-height: 20rem;
+    }
+
+    html[data-quiz-theme="sculpted"] .aside {
+        margin-bottom: 0.45rem;
+        border-radius: 1.2rem;
+    }
+
+    html[data-quiz-theme="sculpted"] .aside-portrait {
+        height: 12rem;
+        object-position: center 38%;
+    }
+
+    html[data-quiz-theme="sculpted"] .card {
+        min-height: calc(100dvh - 20.9rem);
+        border-radius: 1.2rem;
+    }
+
+    html[data-quiz-theme="sculpted"] #step1 .entry-options .opt,
+    html[data-quiz-theme="sculpted"] #step1 .entry-options .opt:nth-child(n) {
+        grid-template-columns: 2.35rem minmax(0, 1fr) 1rem;
+        min-height: 4.15rem;
+        padding: 0.55rem 0.5rem;
+    }
+
+    html[data-quiz-theme="sculpted"] #step1 .entry-options .opt-ico {
+        width: 2.1rem;
+        height: 2.1rem;
+        flex-basis: 2.1rem;
+    }
+
+    html[data-quiz-theme="sculpted"] #step1 .entry-options .opt-arrow,
+    html[data-quiz-theme="sculpted"] #step1 .entry-options .opt:hover .opt-arrow {
+        width: 1rem;
+        height: 1rem;
+        flex-basis: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-quiz-theme="sculpted"] *,
+    html[data-quiz-theme="sculpted"] *::before,
+    html[data-quiz-theme="sculpted"] *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }

@@ -60,6 +60,7 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 - [x] Aplicação standalone em `index.html`, `style.css` e `quiz-flow.js`.
 - [x] Fluxo inicial preserva `Conta bloqueada` e `Recebíveis retidos` como entradas separadas.
 - [x] Visual `Sculpted Bordeaux` fixado como padrão; seletor de apresentação removido.
+- [x] Variante de comparação `design/triagem-editorial-bordeaux` com fundo sem faixas claras, painéis arredondados, foto em moldura estável, lista alternada com ícones SVG e transições; respeita `prefers-reduced-motion` e foi revisada em desktop e mobile.
 - [x] Opções iniciais em lista vertical, alinhadas ao cabeçalho no mobile e sem marcadores visuais de público.
 - [x] Marcadores visuais `PF`/`PJ` removidos da abertura; entradas `Aposentado/pensionista`, `Crédito Rural` e `Advogado parceiro` incluídas.
 - [x] A rota de advogado parceiro exige confirmação em tela própria, não inicia a triagem bancária e não coleta lead.

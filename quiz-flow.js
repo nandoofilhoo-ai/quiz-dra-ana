@@ -598,30 +598,43 @@ function updateProgress() {
 
 function transitionToStep(target, onComplete = null) {
     if (!target) return;
-    const current = document.querySelector('.quiz-step.active');
+    const current = document.querySelector('.quiz-step.active:not(.is-leaving)');
     clearTimeout(state.transitionTimer);
     if (current === target) {
+        document.querySelectorAll('.quiz-step').forEach(step => {
+            if (step !== target) step.classList.remove('active', 'is-leaving', 'is-entering');
+        });
+        target.classList.remove('is-entering', 'is-leaving');
         sendAutoHeight();
         if (onComplete) onComplete();
         return;
     }
-    if (current) { current.classList.remove('active'); current.classList.add('is-leaving'); }
     document.querySelectorAll('.quiz-step').forEach(step => {
-        if (step !== current && step !== target) step.classList.remove('active', 'is-leaving');
+        if (step !== current && step !== target) step.classList.remove('active', 'is-leaving', 'is-entering');
     });
+
     const completeTransition = () => {
-        if (current) current.classList.remove('is-leaving');
+        if (current) current.classList.remove('active', 'is-leaving');
+        target.classList.remove('is-entering', 'is-leaving');
         target.classList.add('active');
         sendAutoHeight();
         const focus = target.querySelector('button, input, textarea');
         if (focus) focus.focus({ preventScroll: true });
         if (onComplete) onComplete();
     };
-    if (prefersReducedMotion()) {
+
+    if (prefersReducedMotion() || !current) {
         completeTransition();
         return;
     }
-    state.transitionTimer = setTimeout(completeTransition, 220);
+
+    current.classList.remove('active');
+    current.classList.add('is-leaving');
+    target.classList.remove('is-leaving');
+    target.classList.add('is-entering');
+    void target.offsetHeight;
+    window.requestAnimationFrame(() => target.classList.add('active'));
+    state.transitionTimer = setTimeout(completeTransition, 420);
 }
 
 function goToStep(step) {
