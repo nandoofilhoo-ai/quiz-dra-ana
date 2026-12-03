@@ -22,3 +22,9 @@ test('fades the portrait into a dark wine copy area', () => {
     assert.ok(overlay, 'sidebar overlay should exist');
     assert.match(overlay, /linear-gradient\(180deg,[\s\S]*rgba\(59, 17, 25, 0\.98\)\s+58%/);
 });
+
+test('centers the sidebar and quiz together in the desktop viewport', () => {
+    const shell = styles.match(/html\[data-quiz-theme="sculpted"\] \.shell\s*\{([^}]+)\}/s)?.[1];
+    assert.ok(shell, 'quiz shell style should exist');
+    assert.match(shell, /margin-inline:\s*auto/);
+});
