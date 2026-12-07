@@ -43,12 +43,24 @@ html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card {
     --s-eyebrow: #9c7a3c;
     --s-line: #e9dfd5;
     --s-line-strong: #dccdbf;
-    --s-opt-bg: #ffffff;
-    --s-opt-border: #e9dfd5;
-    --s-opt-hover-bg: #ffffff;
+    /* Light: a faint paper grain under raised white cards. */
+    --s-texture:
+        radial-gradient(ellipse 120% 80% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+        linear-gradient(rgba(251, 248, 244, 0.62), rgba(251, 248, 244, 0.62)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.94  0 0 0 0 0.86  1.6 0 0 0 -0.92'/%3E%3C/filter%3E%3Cfilter id='d' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08  0 0 0 0 0  0 0 0 0 0.02  0 1.8 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.55'/%3E%3Crect width='220' height='220' filter='url(%23d)' opacity='0.7'/%3E%3C/svg%3E") 0 0 / 220px 220px repeat;
+    --s-opt-bg: linear-gradient(180deg, #ffffff 0%, #fdf9f5 100%);
+    --s-opt-border: #e6dacf;
+    --s-opt-hover-bg: linear-gradient(180deg, #ffffff 0%, #fffcf9 100%);
     --s-opt-hover-border: rgba(107, 30, 46, 0.45);
-    --s-opt-shadow: 0 1px 2px rgba(43, 22, 20, 0.04);
-    --s-opt-hover-shadow: 0 14px 30px -16px rgba(86, 22, 39, 0.38);
+    --s-opt-shadow:
+        inset 0 1px 0 #ffffff,
+        0 1px 2px rgba(43, 22, 20, 0.06),
+        0 8px 18px -12px rgba(86, 22, 39, 0.28);
+    --s-opt-hover-shadow:
+        inset 0 1px 0 #ffffff,
+        0 2px 4px rgba(43, 22, 20, 0.06),
+        0 18px 32px -16px rgba(86, 22, 39, 0.42);
+    --s-chip-shadow: inset 0 1px 2px rgba(86, 22, 39, 0.12);
     --s-chip-bg: #f6ebe8;
     --s-chip-fg: #6b1e2e;
     --s-chip-hover-bg: #6b1e2e;
@@ -80,13 +92,30 @@ html[data-quiz-theme="sculpted"][data-quiz-surface="wine"] body #quizContainer#q
     --s-eyebrow: #d5b36f;
     --s-line: rgba(219, 184, 126, 0.17);
     --s-line-strong: rgba(219, 184, 126, 0.32);
-    --s-opt-bg: rgba(255, 248, 239, 0.035);
-    --s-opt-border: rgba(219, 184, 126, 0.17);
-    --s-opt-hover-bg: rgba(255, 248, 239, 0.075);
-    --s-opt-hover-border: rgba(219, 184, 126, 0.6);
-    --s-opt-shadow: none;
-    --s-opt-hover-shadow: 0 14px 30px -18px rgba(12, 0, 4, 0.7);
-    --s-chip-bg: rgba(220, 184, 120, 0.1);
+    /* Wine: suede (fine grain + soft nap) under smooth, raised cards. */
+    --s-texture:
+        radial-gradient(ellipse 110% 70% at 50% -10%, rgba(132, 40, 61, 0.35), transparent 65%),
+        radial-gradient(ellipse 90% 60% at 50% 110%, rgba(12, 0, 4, 0.35), transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.92  0 0 0 0 0.84  1.4 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='640' height='640' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E") 0 0 / 640px 640px repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.94  0 0 0 0 0.86  1.6 0 0 0 -0.92'/%3E%3C/filter%3E%3Cfilter id='d' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08  0 0 0 0 0  0 0 0 0 0.02  0 1.8 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.55'/%3E%3Crect width='220' height='220' filter='url(%23d)' opacity='0.7'/%3E%3C/svg%3E") 0 0 / 220px 220px repeat;
+    --s-opt-bg: linear-gradient(180deg, #5a1b2c 0%, #4b1524 100%);
+    --s-opt-border: rgba(219, 184, 126, 0.16);
+    --s-opt-hover-bg: linear-gradient(180deg, #651f32 0%, #541828 100%);
+    --s-opt-hover-border: rgba(219, 184, 126, 0.55);
+    --s-opt-shadow:
+        inset 0 1px 0 rgba(255, 236, 214, 0.1),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+        0 1px 1px rgba(0, 0, 0, 0.35),
+        0 10px 22px -12px rgba(8, 0, 3, 0.8);
+    --s-opt-hover-shadow:
+        inset 0 1px 0 rgba(255, 236, 214, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+        0 2px 3px rgba(0, 0, 0, 0.3),
+        0 22px 36px -16px rgba(8, 0, 3, 0.9);
+    --s-chip-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.45),
+        0 1px 0 rgba(255, 236, 214, 0.07);
+    --s-chip-bg: rgba(20, 2, 7, 0.28);
     --s-chip-fg: #e1c27e;
     --s-chip-hover-bg: #d5b36f;
     --s-chip-hover-fg: #3b1119;
@@ -286,7 +315,7 @@ html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card {
     overflow: visible;
     border: 0;
     border-radius: 0;
-    background: var(--s-bg);
+    background: var(--s-texture), var(--s-bg);
     color: var(--s-text);
     box-shadow: none;
     transition: background-color 360ms ease, color 360ms ease;
@@ -590,6 +619,7 @@ html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .entry-o
     border-radius: 0.75rem;
     background: var(--s-chip-bg);
     color: var(--s-chip-fg);
+    box-shadow: var(--s-chip-shadow);
     counter-increment: none;
     transition: background-color 220ms ease, color 220ms ease;
 }
