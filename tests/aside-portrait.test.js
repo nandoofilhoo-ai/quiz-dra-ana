@@ -35,6 +35,7 @@ test('shifts the desktop portrait crop toward the right', () => {
 });
 
 test('gives the sidebar copy enough width to wrap into readable lines', () => {
+    assert.match(styles, /html\[data-quiz-theme="sculpted"\] \.aside-main\s*\{[^}]*margin:\s*clamp\(16rem,\s*48vh,\s*30rem\)/s);
     assert.match(styles, /html\[data-quiz-theme="sculpted"\] \.aside-title\s*\{[^}]*max-width:\s*100%/s);
     assert.match(styles, /html\[data-quiz-theme="sculpted"\] \.aside-title em\s*\{[^}]*max-inline-size:\s*100%[^}]*text-wrap:\s*pretty/s);
 });

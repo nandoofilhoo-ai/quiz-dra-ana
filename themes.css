@@ -1431,6 +1431,7 @@ html[data-quiz-theme="sculpted"] .aside-portrait {
 
 html[data-quiz-theme="sculpted"] .aside-main {
     max-width: 100%;
+    margin: clamp(16rem, 48vh, 30rem) 0 1.25rem;
 }
 
 html[data-quiz-theme="sculpted"] .aside-title {
