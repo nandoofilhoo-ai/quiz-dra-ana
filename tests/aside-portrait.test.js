@@ -61,7 +61,7 @@ test('shows the portrait on top of the first phone screen and collapses it after
     const premium = fs.readFileSync(path.join(root, 'premium.css'), 'utf8');
     const phone = premium.slice(premium.lastIndexOf('@media (max-width: 600px)'));
     assert.match(phone, /\.shell > \.aside\s*\{[^}]*display:\s*block/s);
-    assert.match(phone, /\.shell > \.aside \.aside-portrait\s*\{[^}]*height:\s*21rem/s);
+    assert.match(phone, /\.shell > \.aside \.aside-portrait\s*\{[^}]*height:\s*22rem/s);
     assert.match(phone, /\.shell:not\(:has\(#step1\.active\)\) > \.aside \.aside-portrait/);
 });
 
