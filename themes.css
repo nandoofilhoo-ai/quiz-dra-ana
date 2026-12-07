@@ -1668,6 +1668,19 @@ html[data-quiz-theme="sculpted"] .body:has(.quiz-step.is-entering) > .quiz-step:
     }
 }
 
+/* The opening list prioritizes the option name and keeps decorative chrome quiet. */
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt,
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt:nth-child(n) {
+    min-height: 3rem;
+    border-color: rgba(219, 184, 126, 0.16);
+    box-shadow: none;
+}
+
+html[data-quiz-theme="sculpted"] #step1 .entry-options .opt-ico {
+    border: 0;
+    background: transparent;
+}
+
 /* Compact desktop composition, with the portrait framed independently of the quiz. */
 @media (min-width: 981px) {
     html[data-quiz-theme="sculpted"] .stage {
@@ -1693,6 +1706,16 @@ html[data-quiz-theme="sculpted"] .body:has(.quiz-step.is-entering) > .quiz-step:
 
     html[data-quiz-theme="sculpted"] .aside-copy {
         padding: 1.35rem 1.45rem;
+    }
+
+    html[data-quiz-theme="sculpted"] .aside-copy::after {
+        content: "";
+        flex: 0 0 12rem;
+        margin: 0.7rem -1.45rem -1.35rem;
+        background: url("assets/visuals/sculpted-bordeaux.webp") 27% bottom / cover no-repeat;
+        mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
+        opacity: 0.64;
+        pointer-events: none;
     }
 
     html[data-quiz-theme="sculpted"] .aside-portrait {
@@ -1767,11 +1790,7 @@ html[data-quiz-theme="sculpted"] .body:has(.quiz-step.is-entering) > .quiz-step:
     }
 
     html[data-quiz-theme="sculpted"] #step1 .entry-options .opt-txt strong {
-        font-size: 1rem;
-    }
-
-    html[data-quiz-theme="sculpted"] #step1 .entry-options .opt-txt > span {
-        font-size: 0.78rem;
+        font-size: 1.05rem;
     }
 }
 
