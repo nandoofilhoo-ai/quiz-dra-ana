@@ -1429,6 +1429,25 @@ html[data-quiz-theme="sculpted"] .aside-portrait {
     mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
 }
 
+html[data-quiz-theme="sculpted"] .aside-main {
+    max-width: 100%;
+}
+
+html[data-quiz-theme="sculpted"] .aside-title {
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(2rem, 3.1vw, 2.75rem);
+    line-height: 1.06;
+}
+
+html[data-quiz-theme="sculpted"] .aside-title em {
+    max-inline-size: 100%;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+}
+
 html[data-quiz-theme="sculpted"] .brand-crest {
     width: 3.35rem;
     height: 3.35rem;
@@ -1595,6 +1614,14 @@ html[data-quiz-theme="sculpted"] .body:has(.quiz-step.is-entering) > .quiz-step:
         object-position: 25% 28%;
     }
 
+    html[data-quiz-theme="sculpted"] .aside-title {
+        font-size: clamp(1.65rem, 3.1vw, 2.1rem);
+    }
+
+    html[data-quiz-theme="sculpted"] .aside-title em {
+        font-size: clamp(1rem, 1.7vw, 1.2rem);
+    }
+
     html[data-quiz-theme="sculpted"] .card {
         min-height: calc(100dvh - 19rem);
         border-radius: 1.35rem;
@@ -1650,3 +1677,4 @@ html[data-quiz-theme="sculpted"] .body:has(.quiz-step.is-entering) > .quiz-step:
         animation-iteration-count: 1 !important;
     }
 }
+

@@ -126,18 +126,20 @@ test('entrega score de prioridade, termômetro semafórico e cautela sem laudo',
     assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.urgency-fill[\s\S]*?transition:\s*none/s);
 });
 
-test('copy de prazo usa linguagem direta e lateral mantém quebra editorial', () => {
+test('copy de prazo usa linguagem direta e lateral mantém quebra natural', () => {
     assert.match(html, /Seu prazo já está correndo\. Esta sinalização não garante resultado ou atendimento em prazo determinado\./i);
     assert.match(styles, /\.aside-title\s*>\s*span\s*,\s*\.aside-title\s+em\s*\{[^}]*display:\s*block/s);
-    assert.match(styles, /\.aside-title\s+em\s*\{[^}]*max-inline-size:\s*15ch[^}]*text-wrap:\s*balance/s);
+    assert.match(themeStyles, /html\[data-quiz-theme="sculpted"\] \.aside-title\s*\{[^}]*max-width:\s*100%/s);
+    assert.match(themeStyles, /html\[data-quiz-theme="sculpted"\] \.aside-title em\s*\{[^}]*max-inline-size:\s*100%[^}]*text-wrap:\s*pretty/s);
 });
 
-test('mantém a orientação final e remove o texto promocional da lateral', () => {
+test('mantém a chamada principal da lateral sem os blocos extras', () => {
     const text = visibleText(html);
     const sidebar = html.match(/<aside class="aside">([\s\S]*?)<\/aside>/)?.[1] || '';
 
     assert.match(text, /serão repassadas ao especialista/i);
-    assert.doesNotMatch(sidebar, /Entenda se o caso merece acompanhamento|informações essenciais para o especialista|Diferenciais do atendimento/i);
+    assert.match(sidebar, /Problema com o banco\.[\s\S]*?Entenda se o seu caso merece acompanhamento do especialista\./i);
+    assert.doesNotMatch(sidebar, /Atuação focada|Empresas e casos bancários selecionados|Diferenciais do atendimento|Atendimento inicial em Direito Bancário/i);
     assert.doesNotMatch(text, /merece análise jurídica/i);
     assert.doesNotMatch(text, /Enviar para análise/i);
 });
@@ -169,3 +171,4 @@ test('mantém a cópia pública simples, sem dados institucionais pendentes ou t
     assert.match(text, /Golpe PIX de falsa central/);
     assert.match(text, /Residente no exterior/);
 });
+
