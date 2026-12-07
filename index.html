@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-quiz-theme="sculpted">
+<html lang="pt-BR" data-quiz-theme="sculpted" data-quiz-surface="wine">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="themes.css">
+    <link rel="stylesheet" href="premium.css">
+    <script src="surface-toggle.js"></script>
 </head>
 <body>
     <main class="stage">
@@ -34,9 +36,13 @@
             </aside>
 
             <div class="card" id="quizContainer">
+                <div class="surface-toggle" role="group" aria-label="Cor de fundo do quiz">
+                    <button type="button" data-surface="wine" aria-pressed="true" aria-label="Fundo vinho" title="Fundo vinho"></button>
+                    <button type="button" data-surface="light" aria-pressed="false" aria-label="Fundo claro" title="Fundo claro"></button>
+                </div>
                 <div class="progress-wrap" id="progressWrap" aria-label="Progresso da triagem">
                     <div class="track"><div class="bar" id="progressBar" style="width: 10%;"></div></div>
-                    <span class="progress-stage" id="progressStage">ETAPA 1</span>
+                    <span class="progress-stage" id="progressStage">Início</span>
                 </div>
 
                 <div class="body" id="quizBody">

@@ -46,3 +46,29 @@ test('shows only the quiz on phone-sized screens and lets it fill the viewport',
     assert.match(phoneStyles, /\.card\s*\{[^}]*min-height:\s*calc\(100dvh - 0\.9rem\)/s);
 });
 
+
+test('loads the premium layer last and keeps portrait and quiz in one block', () => {
+    const premium = fs.readFileSync(path.join(root, 'premium.css'), 'utf8');
+    const themesAt = html.indexOf('href="themes.css"');
+    const premiumAt = html.indexOf('href="premium.css"');
+    assert.ok(themesAt > -1 && premiumAt > themesAt, 'premium.css must load after themes.css');
+    assert.match(premium, /body \.shell\s*\{[^}]*gap:\s*0[^}]*border:\s*1px solid/s);
+    assert.match(premium, /#quizContainer#quizContainer\.card \.entry-options\s*\{[^}]*grid-template-columns:\s*repeat\(2,/s);
+    assert.match(premium, /\.entry-options \.opt\[data-branch="outro"\]\s*\{[^}]*grid-column:\s*1 \/ -1/s);
+});
+
+test('shows the portrait on top of the first phone screen and collapses it afterwards', () => {
+    const premium = fs.readFileSync(path.join(root, 'premium.css'), 'utf8');
+    const phone = premium.slice(premium.lastIndexOf('@media (max-width: 600px)'));
+    assert.match(phone, /\.shell > \.aside\s*\{[^}]*display:\s*block/s);
+    assert.match(phone, /\.shell > \.aside \.aside-portrait\s*\{[^}]*height:\s*21rem/s);
+    assert.match(phone, /\.shell:not\(:has\(#step1\.active\)\) > \.aside \.aside-portrait/);
+});
+
+test('defaults to the wine surface and offers a wine/light switch', () => {
+    const toggle = fs.readFileSync(path.join(root, 'surface-toggle.js'), 'utf8');
+    assert.match(html, /<html[^>]+data-quiz-surface="wine"/);
+    assert.match(html, /class="surface-toggle"[\s\S]*?data-surface="wine"[\s\S]*?data-surface="light"/);
+    assert.ok(html.indexOf('surface-toggle.js') < html.indexOf('</head>'), 'toggle script runs before first paint');
+    assert.match(toggle, /SURFACES = \['wine', 'light'\]/);
+});

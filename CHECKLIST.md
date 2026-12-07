@@ -57,6 +57,7 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 
 ## Frontend e triagem executável
 
+- [-] Camada visual `premium.css` (carregada por último) conforme referência da cliente: retrato e quiz num bloco único, rosto em destaque e título em linhas corridas; alternância de fundo vinho (padrão) / claro em `surface-toggle.js`; situações em 2 colunas com “Meu caso é outro” na largura total; respostas A/B/C e “Pergunta X de Y”; no celular, foto no topo só na abertura e barra da marca depois. Aguardando aprovação da cliente antes de publicar.
 - [x] Aplicação standalone em `index.html`, `style.css` e `quiz-flow.js`.
 - [x] Fluxo inicial preserva `Conta bloqueada` e `Recebíveis retidos` como entradas separadas.
 - [x] Visual `Sculpted Bordeaux` fixado como padrão; seletor de apresentação removido.

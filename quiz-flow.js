@@ -358,6 +358,7 @@ function isDismissedOutcome(outcome) {
 function showAnalysis() {
     const progress = document.getElementById('progressBar');
     if (progress) progress.style.width = '100%';
+    setProgressStage('Análise');
     if (prefersReducedMotion()) {
         routeOutcome();
         return;
@@ -584,8 +585,9 @@ function showQualifiedResult() {
     const ddiInput = document.getElementById('ddi');
     if (ddiControl) ddiControl.hidden = state.branch !== 'exterior';
     if (ddiInput) ddiInput.value = '+55';
-    document.getElementById('progressWrap').style.display = 'block';
+    document.getElementById('progressWrap').style.display = '';
     document.getElementById('progressBar').style.width = '100%';
+    setProgressStage('Resultado');
     transitionToStep(document.getElementById('step4'), () => updateUrgencyIndicator(state.urgent));
 }
 
@@ -594,6 +596,12 @@ function updateProgress() {
     const current = state.questionIndex + 1;
     const bar = document.getElementById('progressBar');
     if (bar) bar.style.width = `${Math.round((current / total) * 100)}%`;
+    setProgressStage(`Pergunta ${current} de ${total - 1}`);
+}
+
+function setProgressStage(text) {
+    const stage = document.getElementById('progressStage');
+    if (stage) stage.textContent = text;
 }
 
 function transitionToStep(target, onComplete = null) {
@@ -650,6 +658,7 @@ function restartQuiz() {
     if (entryHelp) entryHelp.textContent = 'Se for mais de uma coisa, escolha a mais urgente.';
     document.getElementById('progressWrap').style.display = '';
     document.getElementById('progressBar').style.width = '10%';
+    setProgressStage('Início');
     transitionToStep(document.getElementById('step1'));
 }
 
