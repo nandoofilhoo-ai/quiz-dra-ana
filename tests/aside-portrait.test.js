@@ -30,7 +30,7 @@ test('centers the sidebar and quiz together in the desktop viewport', () => {
 });
 
 test('shifts the desktop portrait crop toward the right', () => {
-    assert.match(styles, /html\[data-quiz-theme="sculpted"\] \.aside-portrait\s*\{[^}]*height:\s*clamp\(34rem,\s*58vh,\s*48rem\)[^}]*object-position:\s*38%\s+26%/s);
+    assert.match(styles, /html\[data-quiz-theme="sculpted"\] \.aside-portrait\s*\{[^}]*height:\s*clamp\(34rem,\s*58vh,\s*48rem\)[^}]*object-position:\s*25%\s+26%/s);
 });
 
 test('shows only the quiz on phone-sized screens and lets it fill the viewport', () => {

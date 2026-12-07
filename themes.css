@@ -1424,7 +1424,7 @@ html[data-quiz-theme="sculpted"] .aside {
 html[data-quiz-theme="sculpted"] .aside-portrait {
     inset: 0 0 auto;
     height: clamp(34rem, 58vh, 48rem);
-    object-position: 38% 26%;
+    object-position: 25% 26%;
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
 }
@@ -1592,7 +1592,7 @@ html[data-quiz-theme="sculpted"] .body:has(.quiz-step.is-entering) > .quiz-step:
 
     html[data-quiz-theme="sculpted"] .aside-portrait {
         height: 15rem;
-        object-position: 38% 28%;
+        object-position: 25% 28%;
     }
 
     html[data-quiz-theme="sculpted"] .card {
