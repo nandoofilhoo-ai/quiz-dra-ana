@@ -132,12 +132,12 @@ test('copy de prazo usa linguagem direta e lateral mantém quebra editorial', ()
     assert.match(styles, /\.aside-title\s+em\s*\{[^}]*max-inline-size:\s*15ch[^}]*text-wrap:\s*balance/s);
 });
 
-test('cópia final orienta o repasse ao especialista e atualiza a chamada lateral', () => {
+test('mantém a orientação final e remove o texto promocional da lateral', () => {
     const text = visibleText(html);
+    const sidebar = html.match(/<aside class="aside">([\s\S]*?)<\/aside>/)?.[1] || '';
 
-    assert.match(text, /Entenda se o caso merece acompanhamento do especialista/i);
     assert.match(text, /serão repassadas ao especialista/i);
-    assert.match(text, /informações essenciais para o especialista/i);
+    assert.doesNotMatch(sidebar, /Entenda se o caso merece acompanhamento|informações essenciais para o especialista|Diferenciais do atendimento/i);
     assert.doesNotMatch(text, /merece análise jurídica/i);
     assert.doesNotMatch(text, /Enviar para análise/i);
 });

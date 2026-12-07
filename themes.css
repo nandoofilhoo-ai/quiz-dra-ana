@@ -1424,7 +1424,7 @@ html[data-quiz-theme="sculpted"] .aside {
 html[data-quiz-theme="sculpted"] .aside-portrait {
     inset: 0 0 auto;
     height: clamp(34rem, 58vh, 48rem);
-    object-position: center 26%;
+    object-position: 38% 26%;
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
 }
@@ -1592,7 +1592,7 @@ html[data-quiz-theme="sculpted"] .body:has(.quiz-step.is-entering) > .quiz-step:
 
     html[data-quiz-theme="sculpted"] .aside-portrait {
         height: 15rem;
-        object-position: center 28%;
+        object-position: 38% 28%;
     }
 
     html[data-quiz-theme="sculpted"] .card {
@@ -1606,24 +1606,17 @@ html[data-quiz-theme="sculpted"] .body:has(.quiz-step.is-entering) > .quiz-step:
         padding: 0.45rem;
     }
 
-    html[data-quiz-theme="sculpted"] .aside,
-    html[data-quiz-theme="sculpted"] .aside-copy {
-        min-height: 20rem;
-    }
-
     html[data-quiz-theme="sculpted"] .aside {
-        margin-bottom: 0.45rem;
-        border-radius: 1.2rem;
-    }
-
-    html[data-quiz-theme="sculpted"] .aside-portrait {
-        height: 12rem;
-        object-position: center 38%;
+        display: none;
     }
 
     html[data-quiz-theme="sculpted"] .card {
-        min-height: calc(100dvh - 20.9rem);
+        min-height: calc(100dvh - 0.9rem);
         border-radius: 1.2rem;
+    }
+
+    html[data-quiz-theme="sculpted"] #quizContainer:has(#step1.active) {
+        min-height: calc(100dvh - 0.9rem);
     }
 
     html[data-quiz-theme="sculpted"] #step1 .entry-options .opt,
