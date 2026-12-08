@@ -8,7 +8,7 @@ Status: contrato canônico para as próximas tarefas. O envio externo está ativ
 - `analytics` nunca contém PII. Não incluir nome, WhatsApp, cidade, estado, respostas textuais livres ou qualquer documento.
 - `lead_submission` só acontece depois da devolutiva, do consentimento e da coleta autorizada de contato.
 - Valores, faixas, etiquetas e respostas servem para triagem; não representam promessa de contratação, resultado, desconto ou prazo de solução.
-- O endpoint n8n remoto está configurado e foi validado com eventos sintéticos; falhas continuam sem bloquear o encaminhamento pelo canal humano aprovado.
+- O endpoint n8n remoto está configurado e foi validado com eventos sintéticos. O formulário sinaliza falhas de envio e permite nova tentativa.
 
 ## Envelope comum
 
@@ -91,7 +91,7 @@ Assim, não existe uma regra geral de “pular o WhatsApp”: a exceção depend
 - Endpoint n8n: `https://dinastia-n8n-webhook.q4obno.easypanel.host/webhook/quiz-events`.
 - Estado atual: ativo e validado com eventos sintéticos nas abas `Analytics_Funil` e `Leads_Qualificados`; o upsert do CRM GoHighLevel respondeu com sucesso a um lead sintético. A liberação produtiva permanece pendente.
 - O destino CRM planejado é o GoHighLevel e deve receber somente `lead_submission` após consentimento; eventos `analytics` continuam destinados à telemetria sem PII.
-- No envio do formulário, o navegador enfileira o `lead_submission` com `sendBeacon` antes de redirecionar para o WhatsApp, permitindo a gravação mesmo que o titular abandone a conversa. Se o navegador não aceitar o beacon, usa `fetch` com `keepalive` como fallback.
+- A Vercel encaminha `/api/quiz-events` ao webhook de produção do n8n. O navegador envia `lead_submission` via `fetch` e abre o WhatsApp após receber resposta HTTP 2xx. Se o envio falhar, o formulário mantém os campos preenchidos e permite tentar novamente. A confirmação HTTP do n8n indica que o workflow iniciou. A criação do contato pode ser conferida na execução do nó do Pipezy.
 - Os nós remotos do Google Sheets usam mapeamento explícito dos campos de `body` para as colunas, não `autoMapInputData`, porque o webhook recebe um envelope com `headers`, `query` e `body`. Na aba `Leads_Qualificados`, o lead é consolidado nas colunas existentes `Data`, `Nome`, `WhatsApp`, `Problema`, `Detalhe_Origem`, `Faixa_Valor`, `Session_ID` e `Status`.
 - O uso produtivo só poderá ser liberado depois de mover a chave para uma credencial segura, validar os IDs dos campos e aprovar os destinos.
 - URLs fictícias, tokens em código e fallbacks que aparentem funcionar não são permitidos.

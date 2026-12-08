@@ -32,7 +32,8 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 - [!] Conta ManyChat não auditável/configurável enquanto o token disponibilizado retornar HTTP 401. A API pública também não cria gatilhos ou fluxos visuais do Instagram; a configuração depende da interface e de acesso administrativo válido.
 - [x] `n8n_workflow.json` revisado como template local inativo: nós de escrita desabilitados, incluindo o nó CRM, sem endpoint ou token literal.
 - [~] n8n remoto ativo e validado com eventos sintéticos nas abas `Analytics_Funil` e `Leads_Qualificados`; o upsert do CRM respondeu com sucesso a um lead sintético, mas a credencial ainda está no fluxo e precisa ser protegida.
-- [x] Envio de lead é enfileirado via `sendBeacon` antes do redirecionamento para o WhatsApp, com fallback `fetch`/`keepalive`.
+- [x] Corrigido localmente o envio de lead pela rota da Vercel. O formulário aguarda HTTP 2xx antes de abrir o WhatsApp e permite nova tentativa em caso de falha.
+- [ ] Validar o envio pela Vercel até o Pipezy após publicar a correção.
 - [x] Mapeamento remoto das colunas do Google Sheets fixado explicitamente a partir de `body`, validado para analytics e lead sem PII real; as oito colunas operacionais de `Leads_Qualificados` são preenchidas.
 - [!] CRM GoHighLevel respondeu ao teste sintético, mas o token ainda está gravado no nó `Edit Fields`; mover para credencial segura antes de qualquer uso produtivo e não versionar tokens, credenciais ou IDs privados.
 - [~] GA4/GTM adiados; a telemetria futura deve seguir o contrato local sem PII.
