@@ -31,7 +31,7 @@ Nada desta lista deve ser tratado como configurado sem evidência na conta corre
 - ManyChat/Instagram: acesso administrativo válido à conta ManyChat, canal Instagram profissional conectado e permissões para configurar gatilhos, palavras-chave, comentários, novo seguidor quando disponível e fluxos visuais. A tentativa de auditoria com o token disponibilizado retornou HTTP 401; além disso, a API pública não cria esses gatilhos ou fluxos visuais.
 - TikTok: acesso à conta e confirmação das permissões/capacidades disponíveis no canal antes de qualquer automação ou publicação de CTA.
 - n8n: endpoint remoto e credencial administrativa foram validados; os eventos sintéticos chegaram às abas `Analytics_Funil` e `Leads_Qualificados`. A chave permanece fora do repositório.
-- Publicação: Vercel validada; domínio personalizado, confirmação do número comercial, horários de contato e dados institucionais continuam pendentes.
+- Publicação: Vercel validada; domínio personalizado, confirmação do número comercial, e horários de contato continuam pendentes; dados institucionais (escritório, OAB e CNPJ) já confirmados.
 - CRM: GoHighLevel definido; subconta e pipeline auditados, pasta `Quiz - Triagem Bancaria` criada e campos de ramo/rótulo/urgência/faixa de valor preparados. O upsert sintético respondeu com sucesso; permanecem pendentes a transferência segura da credencial, a validação dos IDs dos campos e a liberação produtiva. IDs e configuração de GA4/GTM ficam para quando esses itens saírem de standby.
 
 ## Regra de precedência

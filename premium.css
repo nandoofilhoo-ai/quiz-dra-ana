@@ -595,17 +595,18 @@ html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .opt:hov
 /* ---------- Step 1: situation cards ---------- */
 
 html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .entry-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
+    /* One option per row, read top to bottom (client request). */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
     margin-top: 1.5rem;
 }
 
 html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .entry-options .opt,
 html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .entry-options .opt:nth-child(n) {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    min-height: 5.6rem;
-    padding: 1rem 0.95rem 1rem 1rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 4.4rem;
+    padding: 0.85rem 1.1rem 0.85rem 0.95rem;
 }
 
 html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .entry-options .opt-ico {
@@ -639,16 +640,9 @@ html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .entry-o
     color: var(--s-chip-hover-fg);
 }
 
-/* The whole card is the target; the chevron only steals width here. */
-html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .entry-options .opt-arrow,
-html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .entry-options .opt:hover .opt-arrow {
-    display: none;
-}
-
-/* "Meu caso é outro" closes the grid as a full-width, lighter card. */
+/* "Meu caso é outro" closes the list as a lighter card. */
 html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .entry-options .opt[data-branch="outro"] {
     grid-column: 1 / -1;
-    min-height: 4.4rem;
     border-style: dashed;
     border-color: var(--s-line-strong);
     background: var(--s-other-bg);
@@ -1060,6 +1054,32 @@ html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .foot {
     font-size: 0.72rem;
     letter-spacing: 0.01em;
     text-align: center;
+}
+
+html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .foot p {
+    margin: 0;
+}
+
+html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .foot-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem 0.9rem;
+    margin-top: 0.45rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+}
+
+html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .foot-legal strong {
+    color: var(--s-text);
+    font-weight: 600;
 }
 
 /* ---------- Tablet: portrait banner on top of the quiz ---------- */

@@ -162,10 +162,11 @@ test('mantém consentimento antes dos dados e limita contato a manhã ou tarde',
     assert.doesNotMatch(period, /Noite/i);
 });
 
-test('mantém a cópia pública simples, sem dados institucionais pendentes ou travessões', () => {
+test('mantém a cópia pública simples, com dados institucionais confirmados e sem travessões', () => {
     const text = visibleText(html);
 
-    assert.doesNotMatch(text, /CNPJ|OAB\//i);
+    assert.match(text, /OAB\/BA nº 75\.942/);
+    assert.match(text, /CNPJ 68\.297\.341\/0001-04/);
     assert.doesNotMatch(text, /[—–]/);
     assert.match(text, /Financiamento imobiliário/);
     assert.match(text, /Golpe PIX de falsa central/);

@@ -40,7 +40,8 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 - [x] Deploy público na Vercel validado; domínio personalizado e link oficial definitivo permanecem pendentes.
 - [!] TikTok não configurado: acesso e permissões do canal ainda não foram disponibilizados.
 - [ ] Confirmar o número comercial antes de tratá-lo como definitivo ou publicar alterações.
-- [ ] Confirmar horários de contato e dados institucionais antes de exibi-los.
+- [ ] Confirmar horários de contato antes de exibi-los.
+- [x] Dados institucionais confirmados pela cliente e exibidos no rodapé: Ana Maria Magalhães Advocacia, OAB/BA nº 75.942, CNPJ 68.297.341/0001-04.
 
 ### Integração CRM — GoHighLevel
 
@@ -58,7 +59,7 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 
 ## Frontend e triagem executável
 
-- [-] Camada visual `premium.css` (carregada por último) conforme referência da cliente: retrato e quiz num bloco único, rosto em destaque e título em linhas corridas; alternância de fundo vinho (padrão) / claro em `surface-toggle.js`; situações em 2 colunas com “Meu caso é outro” na largura total; respostas A/B/C e “Pergunta X de Y”; no celular, foto no topo só na abertura e barra da marca depois. Aguardando aprovação da cliente antes de publicar.
+- [-] Camada visual `premium.css` (carregada por último) conforme referência da cliente: retrato e quiz num bloco único, rosto em destaque e título em linhas corridas; alternância de fundo vinho (padrão) / claro em `surface-toggle.js`; situações em lista de uma coluna, na ordem original, a pedido da cliente (leitura de cima para baixo); respostas A/B/C e “Pergunta X de Y”; no celular, foto no topo só na abertura e barra da marca depois. Aguardando aprovação da cliente antes de publicar.
 - [x] Aplicação standalone em `index.html`, `style.css` e `quiz-flow.js`.
 - [x] Fluxo inicial preserva `Conta bloqueada` e `Recebíveis retidos` como entradas separadas.
 - [x] Visual `Sculpted Bordeaux` fixado como padrão; seletor de apresentação removido.
