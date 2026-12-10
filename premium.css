@@ -253,7 +253,8 @@ html[data-quiz-theme="sculpted"] body .shell > .aside .brand-info h2 {
     }
 
     html[data-quiz-theme="sculpted"] body .shell {
-        --pm-aside-height: max(36rem, min(54rem, 100svh));
+        /* Always the full screen height: a cap left the column ending mid-list on tall screens. */
+        --pm-aside-height: max(36rem, 100svh);
         grid-template-columns: minmax(21rem, 0.68fr) minmax(0, 1.32fr);
         align-items: stretch;
         width: min(100%, 78rem);
@@ -267,16 +268,19 @@ html[data-quiz-theme="sculpted"] body .shell > .aside .brand-info h2 {
         align-self: start;
         height: var(--pm-aside-height);
         min-height: 0;
-        border-right: 1px solid rgba(219, 184, 126, 0.18);
     }
 
+    /* Zoomed by size, not transform: a scaled image inside the sticky
+       column was sometimes left unpainted until the page scrolled. */
     html[data-quiz-theme="sculpted"] body .shell > .aside .aside-portrait {
-        inset: 0 0 auto;
-        width: 100%;
-        height: 78%;
+        inset: auto;
+        top: -7.1%;
+        left: -14%;
+        width: 138%;
+        max-width: none;
+        height: 107.6%;
         object-position: 50% 20%;
-        transform: translateX(5%) scale(1.38);
-        transform-origin: 50% 24%;
+        transform: none;
     }
 
     html[data-quiz-theme="sculpted"] body .shell > .aside .aside-copy {
@@ -301,8 +305,10 @@ html[data-quiz-theme="sculpted"] body .shell > .aside .brand-info h2 {
         font-size: clamp(1.02rem, 1.15vw, 1.14rem);
     }
 
+    /* The divider lives on the quiz side so it runs the full block height. */
     html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card {
         min-height: var(--pm-aside-height);
+        border-left: 1px solid rgba(219, 184, 126, 0.18);
     }
 }
 
