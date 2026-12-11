@@ -47,7 +47,7 @@ html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card {
     --s-texture:
         radial-gradient(ellipse 120% 80% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
         linear-gradient(rgba(251, 248, 244, 0.62), rgba(251, 248, 244, 0.62)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.94  0 0 0 0 0.86  1.6 0 0 0 -0.92'/%3E%3C/filter%3E%3Cfilter id='d' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08  0 0 0 0 0  0 0 0 0 0.02  0 1.8 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.55'/%3E%3Crect width='220' height='220' filter='url(%23d)' opacity='0.7'/%3E%3C/svg%3E") 0 0 / 220px 220px repeat;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.94  0 0 0 0 0.86  1.6 0 0 0 -0.92'/%3E%3C/filter%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08  0 0 0 0 0  0 0 0 0 0.02  0 1.8 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.55'/%3E%3Crect width='220' height='220' filter='url(%23d)' opacity='0.7'/%3E%3C/svg%3E") 0 0 / 220px 220px repeat;
     --s-opt-bg: linear-gradient(180deg, #ffffff 0%, #fdf9f5 100%);
     --s-opt-border: #e6dacf;
     --s-opt-hover-bg: linear-gradient(180deg, #ffffff 0%, #fffcf9 100%);
@@ -96,8 +96,8 @@ html[data-quiz-theme="sculpted"][data-quiz-surface="wine"] body #quizContainer#q
     --s-texture:
         radial-gradient(ellipse 110% 70% at 50% -10%, rgba(132, 40, 61, 0.35), transparent 65%),
         radial-gradient(ellipse 90% 60% at 50% 110%, rgba(12, 0, 4, 0.35), transparent 70%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.92  0 0 0 0 0.84  1.4 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='640' height='640' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E") 0 0 / 640px 640px repeat,
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.94  0 0 0 0 0.86  1.6 0 0 0 -0.92'/%3E%3C/filter%3E%3Cfilter id='d' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08  0 0 0 0 0  0 0 0 0 0.02  0 1.8 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.55'/%3E%3Crect width='220' height='220' filter='url(%23d)' opacity='0.7'/%3E%3C/svg%3E") 0 0 / 220px 220px repeat;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.92  0 0 0 0 0.84  1.4 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='640' height='640' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E") 0 0 / 640px 640px repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.94  0 0 0 0 0.86  1.6 0 0 0 -0.92'/%3E%3C/filter%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08  0 0 0 0 0  0 0 0 0 0.02  0 1.8 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.55'/%3E%3Crect width='220' height='220' filter='url(%23d)' opacity='0.7'/%3E%3C/svg%3E") 0 0 / 220px 220px repeat;
     --s-opt-bg: linear-gradient(180deg, #5a1b2c 0%, #4b1524 100%);
     --s-opt-border: rgba(219, 184, 126, 0.16);
     --s-opt-hover-bg: linear-gradient(180deg, #651f32 0%, #541828 100%);
@@ -488,8 +488,9 @@ html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .back-bt
 
 html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .opts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-    gap: 0.75rem;
+    /* Every question is a single-column list, like step 1 (client request). */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
     margin-top: 1.6rem;
     padding: 0;
     border: 0;

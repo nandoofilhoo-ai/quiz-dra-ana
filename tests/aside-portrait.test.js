@@ -81,3 +81,9 @@ test('identifies the law firm, OAB registration and CNPJ in the footer', () => {
     assert.match(foot[1], /CNPJ 68\.297\.341\/0001-04/);
     assert.match(foot[1], /LGPD/);
 });
+
+test('lists the answers of every question in a single column', () => {
+    const premium = fs.readFileSync(path.join(root, 'premium.css'), 'utf8');
+    assert.match(premium, /#quizContainer#quizContainer\.card \.opts\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/s);
+    assert.doesNotMatch(premium, /\.opts\s*\{[^}]*(?:auto-fit|repeat\()/s);
+});
