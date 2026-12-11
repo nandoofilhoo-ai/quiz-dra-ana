@@ -962,6 +962,20 @@ html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .authori
     color: var(--pm-wine-900);
 }
 
+/* Old-style numerals hang below the line: give them room before the note. */
+html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .score-value {
+    display: block;
+    line-height: 1.1;
+}
+
+html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .authority-stat small {
+    text-align: center;
+    display: block;
+    margin-top: 0.85rem;
+    margin-bottom: 0.35rem;
+    line-height: 1.45;
+}
+
 html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .urgency-indicator {
     border: 1px solid var(--pm-line);
     border-radius: 1rem;
@@ -1048,6 +1062,15 @@ html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .success
     width: 100%;
     max-width: 40rem;
     margin-inline: auto;
+}
+
+html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .success-step .contact-intro {
+    margin-bottom: 1.25rem;
+}
+
+/* style.css tilts this badge for an old glyph; the drawn icon stands upright. */
+html[data-quiz-theme="sculpted"] body #quizContainer#quizContainer.card .whatsapp-mark {
+    transform: none;
 }
 
 /* ---------- Footer ---------- */
