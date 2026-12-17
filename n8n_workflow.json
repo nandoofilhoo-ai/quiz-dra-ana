@@ -156,31 +156,25 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $vars.GOHIGHLEVEL_API_URL }}",
+        "url": "={{ $vars.PIPEZY_WEBHOOK_URL }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "Content-Type",
               "value": "application/json"
-            },
-            {
-              "name": "Authorization",
-              "value": "=Bearer {{ $vars.GOHIGHLEVEL_API_KEY }}"
-            },
-            {
-              "name": "Version",
-              "value": "v3"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"locationId\": \"{{ $vars.GOHIGHLEVEL_LOCATION_ID }}\",\n  \"name\": \"{{ $json.body.name || '' }}\",\n  \"phone\": \"{{ $json.body.whatsapp || '' }}\",\n  \"city\": \"{{ $json.body.city || '' }}\",\n  \"state\": \"{{ $json.body.state || '' }}\",\n  \"source\": \"Quiz web - Triagem Bancaria\",\n  \"customFields\": [\n    { \"key\": \"quiz__ramo\", \"fieldValue\": \"{{ $json.body.branch || '' }}\" },\n    { \"key\": \"quiz__rotulo_do_ramo\", \"fieldValue\": \"{{ $json.body.branch_label || '' }}\" },\n    { \"key\": \"quiz__urgente\", \"fieldValue\": \"{{ $json.body.urgent || '' }}\" },\n    { \"key\": \"quiz__faixa_de_valor\", \"fieldValue\": \"{{ $json.body.value_range || '' }}\" }\n  ]\n}",
+        "jsonBody": "={\n  \"name\": \"{{ $json.body.name || '' }}\",\n  \"phone\": \"{{ $json.body.whatsapp || '' }}\",\n  \"city\": \"{{ $json.body.city || '' }}\",\n  \"Ramo\": \"{{ $json.body.branch || '' }}\",\n  \"Rótulo do ramo\": \"{{ $json.body.branch_label || '' }}\",\n  \"Urgente\": {{ Boolean($json.body.urgent) }},\n  \"Faixa de valor\": \"{{ $json.body.value_range || '' }}\",\n  \"Estado\": \"{{ $json.body.state || '' }}\"\n}",
         "options": {}
       },
-      "id": "node-ghl-crm-005",
-      "name": "HTTP Request - CRM GoHighLevel (inativo)",
+      "id": "node-pipezy-crm-005",
+      "name": "HTTP Request - CRM Pipezy (inativo)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
       "position": [
@@ -224,7 +218,7 @@
       "main": [
         [
           {
-            "node": "HTTP Request - CRM GoHighLevel (inativo)",
+            "node": "HTTP Request - CRM Pipezy (inativo)",
             "type": "main",
             "index": 0
           }

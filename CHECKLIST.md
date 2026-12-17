@@ -8,8 +8,8 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 
 - [x] Visual aprovado: `Sculpted Bordeaux`.
 - [x] Laudo fora da V1: sem oferta, preço, caminho de contratação ou coleta associada.
-- [~] Stack de CRM definida: GoHighLevel; subconta, pipeline e estrutura inicial do quiz auditados/configurados; teste sintético concluído, faltando credencial segura, IDs finais dos campos e validação de produção.
-- [~] GA4/GTM e domínio em standby até que acessos e definições estejam disponíveis.
+- [x] CRM atual definido como Pipezy.app; integração Pipezy e mapeamento de triagem publicados e validados com lead sintético. GoHighLevel foi descontinuado após o cancelamento da conta.
+- [~] GA4/GTM em standby até que acessos e definições estejam disponíveis.
 - [x] Nomenclaturas consolidadas no fluxo: `Financiamento imobiliário`, `Golpe PIX de falsa central`, `Residente no exterior` e `Quero investir no Brasil`.
 - [x] Ordem das categorias atualizada conforme alinhamento de 06/11; ramo `Crédito Rural` adicionado conforme as sete perguntas de 12/11, sem corte comercial não confirmado.
 - [x] Ramo de processo reduzido a meio de comunicação, valor cobrado e bens em risco; bens permitem seleção múltipla.
@@ -30,30 +30,35 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 ## Auditoria e integrações externas
 
 - [!] Conta ManyChat não auditável/configurável enquanto o token disponibilizado retornar HTTP 401. A API pública também não cria gatilhos ou fluxos visuais do Instagram; a configuração depende da interface e de acesso administrativo válido.
-- [x] `n8n_workflow.json` revisado como template local inativo: nós de escrita desabilitados, incluindo o nó CRM, sem endpoint ou token literal.
-- [~] n8n remoto ativo e validado com eventos sintéticos nas abas `Analytics_Funil` e `Leads_Qualificados`; o upsert do CRM respondeu com sucesso a um lead sintético, mas a credencial ainda está no fluxo e precisa ser protegida.
+- [x] `n8n_workflow.json` revisado como template local inativo: nós de escrita desabilitados, incluindo o nó Pipezy, sem endpoint nem segredo literal.
+- [x] Workflow remoto n8n publicado como `Quiz Bancário - Analytics, Leads e Pipezy`; processamento sintético validado nas abas `Analytics_Funil` e `Leads_Qualificados` e criação do contato Pipezy confirmada.
 - [x] Envio de lead é enfileirado via `sendBeacon` antes do redirecionamento para o WhatsApp, com fallback `fetch`/`keepalive`.
 - [x] Mapeamento remoto das colunas do Google Sheets fixado explicitamente a partir de `body`, validado para analytics e lead sem PII real; as oito colunas operacionais de `Leads_Qualificados` são preenchidas.
-- [!] CRM GoHighLevel respondeu ao teste sintético, mas o token ainda está gravado no nó `Edit Fields`; mover para credencial segura antes de qualquer uso produtivo e não versionar tokens, credenciais ou IDs privados.
+- [x] Pipezy autenticado por credencial Header Auth no n8n; segredo e identificador privado do webhook não estão no repositório.
+- [x] Campos de triagem mapeados no Pipezy e conferidos no contato sintético; integração antiga desativada e integração atual ativa.
+- [x] Limpeza pós-validação: cinco contatos sintéticos Pipezy e as linhas `TESTE_AUTOMACAO` correspondentes na planilha removidos.
 - [~] GA4/GTM adiados; a telemetria futura deve seguir o contrato local sem PII.
-- [x] Deploy público na Vercel validado; domínio personalizado e link oficial definitivo permanecem pendentes.
+- [x] Domínio oficial confirmado: [forms.anamariaadvocaciabancaria.com.br](https://forms.anamariaadvocaciabancaria.com.br/), vinculado à produção na Vercel.
+- [x] Formulário oficial validado após promover a correção: preenchimento sintético gerou a execução n8n `129949`, e o Pipezy confirmou a criação do contato. O redirecionamento ao WhatsApp foi verificado.
 - [!] TikTok não configurado: acesso e permissões do canal ainda não foram disponibilizados.
 - [ ] Confirmar o número comercial antes de tratá-lo como definitivo ou publicar alterações.
 - [ ] Confirmar horários de contato e dados institucionais antes de exibi-los.
 
-### Integração CRM — GoHighLevel
+### Integração CRM — Pipezy.app (atual)
 
-- [x] Stack definida: GoHighLevel.
-- [x] Confirmar acesso administrativo à subconta/localização correta.
-- [~] Pipeline existente auditado (Novo Lead, Qualificado, Follow Up etc.); responsável e regras de handoff comercial ainda não foram confirmados.
-- [~] Pasta `Quiz - Triagem Bancaria` e campos de contato para ramo, rótulo, urgência e faixa de valor criados; IDs/API mapping dos campos ainda precisam ser validados.
-- [x] Confirmar que somente `lead_submission` com consentimento será enviado ao CRM; `analytics` permanece fora do CRM e sem PII.
-- [~] Upsert de contato escolhido como regra de deduplicação; criação/atualização de oportunidade ainda depende do pipeline e do handoff confirmados.
-- [ ] Configurar a credencial e a integração segura no n8n fora do repositório.
-- [~] Nó remoto salvo com endpoint, headers e payload mínimo do GoHighLevel; teste sintético de upsert concluído e nó mantido ativo por solicitação, sem aprovação de produção.
-- [~] Teste sintético de lead válido concluído; permanecem casos dispensado, erro de autenticação, reprocessamento e duplicidade.
-- [ ] Validar no GoHighLevel o contato, os campos, as etiquetas e o responsável recebidos; oportunidade depende do handoff comercial.
-- [!] Nó mantido ativo por solicitação, mas a liberação produtiva depende da credencial segura e da validação final dos IDs dos campos.
+- [x] Pipezy.app confirmado como CRM atual após o cancelamento da conta GoHighLevel.
+- [x] Integração `Quiz Web - Triagem Bancária (auto)` criada e ativa; integração Pipezy anterior desativada.
+- [x] Autenticação por cabeçalho `X-Webhook-Secret` configurada em credencial Header Auth do n8n, sem segredo no workflow exportado ou no repositório.
+- [x] Workflow remoto `Quiz Bancário - Analytics, Leads e Pipezy` publicado no n8n.
+- [x] Somente `lead_submission` após consentimento segue para o CRM; eventos `analytics` ficam fora do Pipezy.
+- [x] Mapeamento confirmado: `name` → Nome; `whatsapp` → Telefone; `city` → Cidade; `branch` → Ramo; `branch_label` → Rótulo do ramo; `urgent` → Urgente (boolean); `value_range` → Faixa de valor; `state` → Estado.
+- [x] Teste dinâmico sintético criou o contato e preencheu os campos de triagem; os cinco contatos de teste e as linhas `TESTE_AUTOMACAO` correspondentes foram removidos.
+- [ ] Confirmar se o processo comercial precisa abrir negócio/oportunidade e atribuir responsável/etapa; o fluxo atual cria o contato e seus campos de triagem.
+
+### Histórico de CRM — GoHighLevel (substituído)
+
+- [x] Stack GoHighLevel e preparação da subconta/pipeline registradas nas tarefas de outubro; foram supersedidas quando a conta da cliente foi cancelada.
+- [x] Tokens e configurações antigas do GHL não foram transportados para o Pipezy nem adicionados ao repositório.
 
 ## Frontend e triagem executável
 
@@ -114,7 +119,8 @@ Os termos abaixo só podem aparecer em histórico ou auditoria; não são requis
 | 2026-10-12 | Copy da devolutiva final | Concluído | Tela informa o que será repassado ao especialista e remove a sugestão de realização de nova análise; chamada lateral atualizada para acompanhamento do especialista. |
 | 2026-10-15 | Integração n8n e Google Sheets | Concluído | Webhook remoto respondeu aos eventos sintéticos; `analytics` e `lead_submission` finalizaram com sucesso nas abas correspondentes; CRM permaneceu desabilitado. |
 | 2026-10-22 | Ajustes de abertura conforme feedback da cliente | Concluído | Chips `PF/PJ` removidos; entrada de aposentado/pensionista adicionada com vínculo pré-selecionado; rota de advogado parceiro criada com confirmação antes do contato; 33 testes direcionados passaram. |
-| 2026-10-20 | Definição da stack de CRM | Concluído | GoHighLevel confirmado; etapas de acesso, mapeamento, integração n8n, testes e ativação adicionadas ao checklist. |
-| 2026-10-22 | Preparação GHL e n8n | Em andamento | Subconta e pipeline auditados; pasta/campos do quiz criados no GHL; nó remoto salvo e desabilitado; credencial, IDs dos campos, teste sintético e ativação permanecem pendentes. |
-| 2026-10-22 | Teste sintético do upsert GHL | Em andamento | Payload do quiz resolvido sem `undefined`; GHL respondeu com criação de contato sintético; nó mantido ativo por solicitação, mas a credencial ainda precisa sair do `Edit Fields` e os IDs dos campos precisam ser validados. |
+| 2026-10-20 | Definição da stack de CRM | Histórico — substituído | GoHighLevel foi escolhido inicialmente; a conta da cliente foi cancelada e a decisão foi substituída por Pipezy.app em 2026-11-29. |
+| 2026-10-22 | Preparação GHL e n8n | Histórico — substituído | Subconta e pipeline foram auditados; não são configuração atual. O GoHighLevel foi substituído por Pipezy.app. |
+| 2026-10-22 | Teste sintético do upsert GHL | Histórico — substituído | O teste de contato sintético foi concluído na integração antiga; credenciais e endpoints antigos não foram transportados para o repositório. |
+| 2026-11-29 | Migração CRM para Pipezy.app | Concluído | Integração Pipezy ativa e autenticada no n8n; mapeamento de nome, telefone e triagem validado com payload dinâmico sintético; versão final publicada e registros de teste autorizados removidos. |
 | 2026-11-14 | Ordem das categorias e ramo Crédito Rural | Concluído | Ordem e perguntas aplicadas conforme as orientações de 06/11 e 12/11; suíte completa com 45 testes aprovada antes da publicação. |

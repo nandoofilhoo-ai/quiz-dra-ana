@@ -10,10 +10,10 @@ O bot coleta contexto, aplica somente filtros confirmados, entrega orientação 
 
 - Visual aprovado para o formulário: `Sculpted Bordeaux`.
 - Laudo removido da V1: não há oferta, preço, caminho de contratação ou coleta de contato associada a laudo.
-- GoHighLevel foi definido como CRM; a integração permanece pendente até que acessos, mapeamento e configuração segura estejam disponíveis.
+- Pipezy.app é o CRM atual. A integração via n8n está publicada, autenticada por credencial Header Auth e validada com lead e campos de triagem sintéticos; a conta GoHighLevel foi cancelada e essa integração deixou de ser usada.
 - GA4/GTM e domínio permanecem adiados até que acessos e definições estejam disponíveis.
 - A conta ManyChat não é auditável enquanto o token disponível retornar HTTP 401.
-- O workflow remoto do n8n está ativo e foi validado com eventos sintéticos; a chave permanece fora do repositório.
+- O workflow remoto do n8n está publicado e ativo. O evento `lead_submission` cria um contato no Pipezy e mapeia a triagem; `analytics` permanece fora do CRM. Segredo e identificador privado do webhook ficam fora do repositório.
 - Faixas de valor são contexto/priorização; não há corte automático por valor sem decisão comercial confirmada.
 - “Não sei” não elimina automaticamente o lead.
 - A devolutiva vem antes da captura de contato. Casos dispensados recebem orientação útil e a opção de refazer as perguntas, sem coleta de contato.
@@ -52,9 +52,9 @@ Todas as mensagens direcionam para o formulário pelo link oficial do canal. Nã
 
 - ManyChat: configuração e auditoria bloqueadas pelo retorno HTTP 401 do token disponível.
 - Formulário web: fonte executável da triagem; visual aprovado `Sculpted Bordeaux`.
-- n8n: contrato local em `docs/event-contract.md`; endpoint remoto validado nas abas de analytics e leads, com CRM desabilitado.
+- n8n: contrato local em `docs/event-contract.md`; workflow remoto publicado e validado com analytics, Google Sheets e Pipezy. A versão local do workflow continua sendo um template inativo.
 - Google Sheets: dependência de analytics/contingência adiada com GA4/GTM; não é ferramenta operacional diária.
-- CRM: GoHighLevel definido; não há integração ativa nem ID para versionar. A escrita só deve ser habilitada após acesso, mapeamento, credencial segura e testes aprovados.
+- CRM: Pipezy.app ativo. O formulário envia nome, telefone, cidade, ramo, rótulo do ramo, urgência, faixa de valor e estado após consentimento. O fluxo validado cria contato; criação de negócio/oportunidade e regras comerciais de handoff não foram incluídas.
 - WhatsApp comercial: o número atualmente presente no frontend permanece pendente de confirmação e não é tratado como definitivo neste documento.
 - Domínio personalizado: adiado; deploy público na Vercel validado.
 
@@ -70,7 +70,7 @@ O consentimento obrigatório é exibido antes da captura:
 
 - Acessos válidos à conta ManyChat, Instagram e TikTok.
 - Monitoramento do workflow remoto e manutenção da credencial segura do n8n.
-- Acesso e implementação do GoHighLevel: pipeline, campos, deduplicação, credencial segura, escrita via n8n, testes e ativação.
+- Confirmar se a operação precisa criar automaticamente um negócio/oportunidade no Pipezy e definir responsável/etapa de handoff; o fluxo atual cria o contato e os campos de triagem.
 - Configuração de GA4/GTM e domínio personalizado.
 - Confirmação do número comercial, horários de contato e dados institucionais.
 
