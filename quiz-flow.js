@@ -3,7 +3,7 @@
  * As decisões operacionais seguem docs/manychat-flow-spec.md.
  */
 
-const N8N_WEBHOOK_URL = 'https://dinastia-n8n-webhook.q4obno.easypanel.host/webhook/quiz-events';
+const N8N_WEBHOOK_URL = '/api/quiz-events';
 const WHATSAPP_NUMBER = '5524992331416';
 const CONSENT_VERSION = 'web_form_v1';
 const MIN_PRIORITY_SCORE = 75.3;
@@ -358,6 +358,7 @@ function isDismissedOutcome(outcome) {
 function showAnalysis() {
     const progress = document.getElementById('progressBar');
     if (progress) progress.style.width = '100%';
+    setProgressStage('Análise');
     if (prefersReducedMotion()) {
         routeOutcome();
         return;
@@ -584,8 +585,9 @@ function showQualifiedResult() {
     const ddiInput = document.getElementById('ddi');
     if (ddiControl) ddiControl.hidden = state.branch !== 'exterior';
     if (ddiInput) ddiInput.value = '+55';
-    document.getElementById('progressWrap').style.display = 'block';
+    document.getElementById('progressWrap').style.display = '';
     document.getElementById('progressBar').style.width = '100%';
+    setProgressStage('Resultado');
     transitionToStep(document.getElementById('step4'), () => updateUrgencyIndicator(state.urgent));
 }
 
@@ -594,34 +596,53 @@ function updateProgress() {
     const current = state.questionIndex + 1;
     const bar = document.getElementById('progressBar');
     if (bar) bar.style.width = `${Math.round((current / total) * 100)}%`;
+    setProgressStage(`Pergunta ${current} de ${total - 1}`);
+}
+
+function setProgressStage(text) {
+    const stage = document.getElementById('progressStage');
+    if (stage) stage.textContent = text;
 }
 
 function transitionToStep(target, onComplete = null) {
     if (!target) return;
-    const current = document.querySelector('.quiz-step.active');
+    const current = document.querySelector('.quiz-step.active:not(.is-leaving)');
     clearTimeout(state.transitionTimer);
     if (current === target) {
+        document.querySelectorAll('.quiz-step').forEach(step => {
+            if (step !== target) step.classList.remove('active', 'is-leaving', 'is-entering');
+        });
+        target.classList.remove('is-entering', 'is-leaving');
         sendAutoHeight();
         if (onComplete) onComplete();
         return;
     }
-    if (current) { current.classList.remove('active'); current.classList.add('is-leaving'); }
     document.querySelectorAll('.quiz-step').forEach(step => {
-        if (step !== current && step !== target) step.classList.remove('active', 'is-leaving');
+        if (step !== current && step !== target) step.classList.remove('active', 'is-leaving', 'is-entering');
     });
+
     const completeTransition = () => {
-        if (current) current.classList.remove('is-leaving');
+        if (current) current.classList.remove('active', 'is-leaving');
+        target.classList.remove('is-entering', 'is-leaving');
         target.classList.add('active');
         sendAutoHeight();
         const focus = target.querySelector('button, input, textarea');
         if (focus) focus.focus({ preventScroll: true });
         if (onComplete) onComplete();
     };
-    if (prefersReducedMotion()) {
+
+    if (prefersReducedMotion() || !current) {
         completeTransition();
         return;
     }
-    state.transitionTimer = setTimeout(completeTransition, 220);
+
+    current.classList.remove('active');
+    current.classList.add('is-leaving');
+    target.classList.remove('is-leaving');
+    target.classList.add('is-entering');
+    void target.offsetHeight;
+    window.requestAnimationFrame(() => target.classList.add('active'));
+    state.transitionTimer = setTimeout(completeTransition, 420);
 }
 
 function goToStep(step) {
@@ -635,8 +656,9 @@ function restartQuiz() {
     setContactVisibility(false);
     const entryHelp = document.getElementById('step1Help');
     if (entryHelp) entryHelp.textContent = 'Se for mais de uma coisa, escolha a mais urgente.';
-    document.getElementById('progressWrap').style.display = 'block';
+    document.getElementById('progressWrap').style.display = '';
     document.getElementById('progressBar').style.width = '10%';
+    setProgressStage('Início');
     transitionToStep(document.getElementById('step1'));
 }
 
@@ -728,17 +750,8 @@ function buildAnalyticsPayload(step) {
     };
 }
 
-function isWebhookConfigured() {
-    try {
-        const url = new URL(N8N_WEBHOOK_URL);
-        return url.protocol === 'https:' && !url.hostname.endsWith('seu-dominio.com');
-    } catch (_) {
-        return false;
-    }
-}
-
 async function sendEvent(payload) {
-    if (!isWebhookConfigured() || typeof fetch !== 'function') return false;
+    if (typeof fetch !== 'function') return false;
     try {
         const response = await fetch(N8N_WEBHOOK_URL, {
             method: 'POST',
@@ -746,7 +759,7 @@ async function sendEvent(payload) {
             body: JSON.stringify(payload),
             keepalive: payload?.event_type === 'lead_submission'
         });
-        return response?.ok !== false;
+        return response.ok;
     } catch (error) {
         console.warn('Falha ao enviar evento:', error);
         return false;
@@ -754,7 +767,6 @@ async function sendEvent(payload) {
 }
 
 function sendAnalyticsEvent(step) {
-    if (!isWebhookConfigured()) return false;
     const payload = buildAnalyticsPayload(step);
     if (navigator.sendBeacon) return navigator.sendBeacon(N8N_WEBHOOK_URL, new Blob([JSON.stringify(payload)], { type: 'application/json' }));
     return sendEvent(payload);
@@ -792,15 +804,12 @@ async function handleLeadSubmit(event) {
         const label = button.querySelector('span');
         if (label) label.textContent = 'Encaminhando seus dados...';
     }
-    const payload = buildLeadPayload(contact);
+    const status = document.getElementById('submitStatus');
+    if (status) status.hidden = true;
+
     try {
-        const beaconQueued = navigator.sendBeacon
-            ? navigator.sendBeacon(N8N_WEBHOOK_URL, new Blob([JSON.stringify(payload)], { type: 'application/json' }))
-            : false;
-        if (!beaconQueued) {
-            const delivered = await sendEvent(payload);
-            if (!delivered) throw new Error('Webhook não confirmou o recebimento do lead');
-        }
+        const delivered = await sendEvent(buildLeadPayload(contact));
+        if (!delivered) throw new Error('Webhook não confirmou o recebimento do lead');
         window.location.href = buildWhatsappHandoff(contact);
     } catch (error) {
         console.warn('Lead não enviado; o redirecionamento foi interrompido:', error);
@@ -809,7 +818,6 @@ async function handleLeadSubmit(event) {
             const label = button.querySelector('span');
             if (label) label.textContent = 'Tentar enviar novamente';
         }
-        const status = document.getElementById('submitStatus');
         if (status) {
             status.hidden = false;
             status.textContent = 'Não conseguimos registrar seus dados agora. Verifique sua conexão e tente novamente.';

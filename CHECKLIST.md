@@ -32,7 +32,8 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 - [!] Conta ManyChat não auditável/configurável enquanto o token disponibilizado retornar HTTP 401. A API pública também não cria gatilhos ou fluxos visuais do Instagram; a configuração depende da interface e de acesso administrativo válido.
 - [x] `n8n_workflow.json` revisado como template local inativo: nós de escrita desabilitados, incluindo o nó Pipezy, sem endpoint nem segredo literal.
 - [x] Workflow remoto n8n publicado como `Quiz Bancário - Analytics, Leads e Pipezy`; processamento sintético validado nas abas `Analytics_Funil` e `Leads_Qualificados` e criação do contato Pipezy confirmada.
-- [x] Envio de lead é enfileirado via `sendBeacon` antes do redirecionamento para o WhatsApp, com fallback `fetch`/`keepalive`.
+- [x] Corrigido o envio de lead pela rota da Vercel. O formulário aguarda HTTP 2xx antes de abrir o WhatsApp e permite nova tentativa em caso de falha.
+- [ ] Validar o envio pela Vercel até o Pipezy a partir do formulário em produção.
 - [x] Mapeamento remoto das colunas do Google Sheets fixado explicitamente a partir de `body`, validado para analytics e lead sem PII real; as oito colunas operacionais de `Leads_Qualificados` são preenchidas.
 - [x] Pipezy autenticado por credencial Header Auth no n8n; segredo e identificador privado do webhook não estão no repositório.
 - [x] Campos de triagem mapeados no Pipezy e conferidos no contato sintético; integração antiga desativada e integração atual ativa.
@@ -42,7 +43,8 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 - [x] Formulário oficial validado após promover a correção: preenchimento sintético gerou a execução n8n `129949`, e o Pipezy confirmou a criação do contato. O redirecionamento ao WhatsApp foi verificado.
 - [!] TikTok não configurado: acesso e permissões do canal ainda não foram disponibilizados.
 - [ ] Confirmar o número comercial antes de tratá-lo como definitivo ou publicar alterações.
-- [ ] Confirmar horários de contato e dados institucionais antes de exibi-los.
+- [ ] Confirmar horários de contato antes de exibi-los.
+- [x] Dados institucionais confirmados pela cliente e exibidos no rodapé: Ana Maria Magalhães Advocacia, OAB/BA nº 75.942, CNPJ 68.297.341/0001-04.
 
 ### Integração CRM — Pipezy.app (atual)
 
@@ -62,9 +64,11 @@ Arquivo de acompanhamento vivo. Um item só é marcado como concluído quando ex
 
 ## Frontend e triagem executável
 
+- [x] Camada visual `premium.css` (carregada por último) conforme referência da cliente: retrato e quiz num bloco único, rosto em destaque e título em linhas corridas; alternância de fundo vinho (padrão) / claro em `surface-toggle.js`; situações e respostas de todas as perguntas em lista de uma coluna, na ordem original, a pedido da cliente (leitura de cima para baixo); respostas A/B/C e “Pergunta X de Y”; no celular, foto no topo só na abertura e barra da marca depois. Versão publicada no domínio oficial.
 - [x] Aplicação standalone em `index.html`, `style.css` e `quiz-flow.js`.
 - [x] Fluxo inicial preserva `Conta bloqueada` e `Recebíveis retidos` como entradas separadas.
 - [x] Visual `Sculpted Bordeaux` fixado como padrão; seletor de apresentação removido.
+- [x] Variante de comparação `design/triagem-editorial-bordeaux` com fundo sem faixas claras, painéis arredondados, foto em moldura estável, lista alternada com ícones SVG e transições; respeita `prefers-reduced-motion` e foi revisada em desktop e mobile.
 - [x] Opções iniciais em lista vertical, alinhadas ao cabeçalho no mobile e sem marcadores visuais de público.
 - [x] Marcadores visuais `PF`/`PJ` removidos da abertura; entradas `Aposentado/pensionista`, `Crédito Rural` e `Advogado parceiro` incluídas.
 - [x] A rota de advogado parceiro exige confirmação em tela própria, não inicia a triagem bancária e não coleta lead.
@@ -124,3 +128,7 @@ Os termos abaixo só podem aparecer em histórico ou auditoria; não são requis
 | 2026-10-22 | Teste sintético do upsert GHL | Histórico — substituído | O teste de contato sintético foi concluído na integração antiga; credenciais e endpoints antigos não foram transportados para o repositório. |
 | 2026-11-29 | Migração CRM para Pipezy.app | Concluído | Integração Pipezy ativa e autenticada no n8n; mapeamento de nome, telefone e triagem validado com payload dinâmico sintético; versão final publicada e registros de teste autorizados removidos. |
 | 2026-11-14 | Ordem das categorias e ramo Crédito Rural | Concluído | Ordem e perguntas aplicadas conforme as orientações de 06/11 e 12/11; suíte completa com 45 testes aprovada antes da publicação. |
+| 2026-11-30 | Carrossel automático de fotos na lateral | Concluído | Quatro fotos alternam a cada 5 segundos com crossfade de 900 ms e enquadramento ajustado por imagem; preview publicado na Vercel e protegido por autenticação. |
+
+| 2026-12-02 | Ajuste da foto lateral conforme retorno da cliente | Em andamento | Foto do blazer branco aplicada em uma única imagem estática e centralizada, com degradê vinho; falta validar o novo preview e seu acesso público. |
+| 2026-12-03 | Reposicionamento e centralização da composição lateral | Aguardando aprovação | Retrato na parte superior, textos abaixo sobre degradê vinho, sem sobrepor o rosto; conjunto lateral e formulário centralizados horizontalmente no desktop; preview da branch atualizado. |

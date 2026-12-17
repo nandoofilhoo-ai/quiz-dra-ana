@@ -72,6 +72,6 @@ O consentimento obrigatório é exibido antes da captura:
 - Monitoramento do workflow remoto e manutenção da credencial segura do n8n.
 - Confirmar se a operação precisa criar automaticamente um negócio/oportunidade no Pipezy e definir responsável/etapa de handoff; o fluxo atual cria o contato e os campos de triagem.
 - Configuração de GA4/GTM e domínio personalizado.
-- Confirmação do número comercial, horários de contato e dados institucionais.
+- Confirmação do número comercial e horários de contato.
 
 Nenhum item pendente deve ser transformado em requisito automático ou marcado como concluído sem evidência.

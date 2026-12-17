@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'quiz-flow.js'), 'utf8');
 
-function loadFlow({ webhookUrl = null, fetchImpl = null, reducedMotion = true, requestAnimationFrameImpl = null, cancelAnimationFrameImpl = null, clock = null } = {}) {
+function loadFlow({ fetchImpl = null, reducedMotion = true, requestAnimationFrameImpl = null, cancelAnimationFrameImpl = null, clock = null } = {}) {
     const storage = new Map();
     const elements = new Map();
     const networkCalls = [];
@@ -17,12 +17,6 @@ function loadFlow({ webhookUrl = null, fetchImpl = null, reducedMotion = true, r
     class SandboxDate extends Date {
         static now() { return testClock.now; }
     }
-    const runtimeSource = webhookUrl
-        ? source.replace(
-            "const N8N_WEBHOOK_URL = 'https://n8n.seu-dominio.com/webhook/quiz-events';",
-            `const N8N_WEBHOOK_URL = ${JSON.stringify(webhookUrl)};`
-        )
-        : source;
     const element = () => ({
         style: {},
         dataset: {},
@@ -92,7 +86,7 @@ function loadFlow({ webhookUrl = null, fetchImpl = null, reducedMotion = true, r
     };
 
     vm.createContext(sandbox);
-    vm.runInContext(`${runtimeSource}\n;globalThis.__quiz = {
+    vm.runInContext(`${source}\n;globalThis.__quiz = {
         FLOW, state, applyRules, finishBranch, renderQuestion, answerQuestion,
         handleOptionSelect,
         showDismissal, showAnalysis, showQualifiedResult, handleLeadSubmit,
@@ -558,7 +552,7 @@ test('analytics mantém somente os campos permitidos, sem PII ou relato livre', 
     assert.doesNotMatch(serialized, /Relato livre/);
 });
 
-test('webhook real recebe lead e analytics sem expor conteúdo no handoff', async () => {
+test('lead e analytics usam a rota da Vercel e o handoff omite detalhes da triagem', async () => {
     const { api, networkCalls } = loadFlow();
     const { state, sendEvent, sendAnalyticsEvent, buildWhatsappHandoff } = api;
 
@@ -567,7 +561,7 @@ test('webhook real recebe lead e analytics sem expor conteúdo no handoff', asyn
     await sendEvent({ event_type: 'lead_submission' });
     sendAnalyticsEvent('ramo_processo');
     assert.deepEqual(networkCalls.map(call => call.kind), ['fetch', 'beacon']);
-    assert.ok(networkCalls.every(call => call.url === 'https://dinastia-n8n-webhook.q4obno.easypanel.host/webhook/quiz-events'));
+    assert.ok(networkCalls.every(call => call.url === '/api/quiz-events'));
 
     assert.equal(typeof buildWhatsappHandoff, 'function');
     const handoff = decodeURIComponent(buildWhatsappHandoff({
@@ -582,14 +576,18 @@ test('webhook real recebe lead e analytics sem expor conteúdo no handoff', asyn
     assert.doesNotMatch(handoff, /Acima de R\$ 500 mil|Relato livre|respostas|Documentos/i);
 });
 
-test('frontend aponta para o webhook n8n validado', () => {
-    assert.match(source, /const N8N_WEBHOOK_URL = 'https:\/\/dinastia-n8n-webhook\.q4obno\.easypanel\.host\/webhook\/quiz-events';/);
+test('Vercel encaminha a rota do formulário para o webhook n8n validado', () => {
+    const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+    assert.deepEqual(config.rewrites.find(rewrite => rewrite.source === '/api/quiz-events'), {
+        source: '/api/quiz-events',
+        destination: 'https://dinastia-n8n-webhook.q4obno.easypanel.host/webhook/quiz-events'
+    });
 });
 
-test('submissão enfileira o lead via beacon antes de navegar para o WhatsApp', async () => {
+test('submissão aguarda a resposta do webhook antes de navegar para o WhatsApp', async () => {
+    let resolveResponse;
     const { api, getElement, networkCalls, window } = loadFlow({
-        webhookUrl: 'https://events.example/webhook',
-        fetchImpl: () => Promise.resolve({ ok: true })
+        fetchImpl: () => new Promise(resolve => { resolveResponse = resolve; })
     });
     const { state, handleLeadSubmit } = api;
 
@@ -602,11 +600,23 @@ test('submissão enfileira o lead via beacon antes de navegar para o WhatsApp', 
     getElement('horario').value = 'manha';
     getElement('consentimento').checked = true;
 
-    const submission = api.handleLeadSubmit({ preventDefault() {} });
-
+    const event = { preventDefault() {} };
+    const failedSubmission = handleLeadSubmit(event);
     assert.equal(networkCalls.length, 1);
+    assert.equal(networkCalls[0].kind, 'fetch');
+    assert.equal(JSON.parse(networkCalls[0].options.body).event_type, 'lead_submission');
+    assert.equal(window.location.href, undefined);
+    resolveResponse({ ok: false, status: 502 });
+    await failedSubmission;
+    assert.equal(window.location.href, undefined);
+    assert.equal(getElement('submitStatus').hidden, false);
+    assert.equal(getElement('btnSubmit').disabled, false);
+
+    const submission = handleLeadSubmit(event);
+    assert.equal(getElement('submitStatus').hidden, true);
+    assert.equal(window.location.href, undefined);
+    resolveResponse({ ok: true });
     await submission;
-    assert.equal(networkCalls[0].kind, 'beacon');
     assert.match(window.location.href, /^https:\/\/wa\.me\/5524992331416\?text=/);
 });
 

@@ -1,50 +1,48 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-quiz-theme="sculpted">
+<html lang="pt-BR" data-quiz-theme="sculpted" data-quiz-surface="wine">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Análise Bancária | Dra. Ana Maria Magalhães</title>
     <link rel="icon" type="image/webp" href="/imagens/logo-am.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="image" href="assets/visuals/sculpted-bordeaux.webp" fetchpriority="high">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/visuals/ana-magalhaes-2029.webp" fetchpriority="high">
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="themes.css">
+    <link rel="stylesheet" href="premium.css">
+    <script src="surface-toggle.js"></script>
 </head>
 <body>
     <main class="stage">
         <div class="shell">
             <aside class="aside">
-                <div class="brand brand-aside">
-                    <div class="brand-crest" aria-hidden="true">
-                        <img src="/imagens/logo-am.webp" width="32" height="32" alt="">
+                <img class="aside-portrait" src="assets/visuals/ana-magalhaes-2029.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="sync">
+                <div class="aside-copy">
+                    <div class="brand brand-aside">
+                        <div class="brand-crest" aria-hidden="true">
+                            <img src="imagens/logo-am.webp" alt="" width="52" height="52" decoding="async">
+                        </div>
+                        <div class="brand-info">
+                            <h2>Dra. Ana Maria Magalhães</h2>
+                        </div>
                     </div>
-                    <div class="brand-info">
-                        <h2>Dra. Ana Maria Magalhães</h2>
-                        <span class="brand-tag">Direito Bancário &amp; Defesa do Consumidor</span>
-                    </div>
-                </div>
-                <div class="aside-main">
-                    <div class="eyebrow">Direito bancário</div>
-                    <h1 class="aside-title"><span>Problema com banco?</span> <em>Entenda se o caso merece acompanhamento do especialista.</em></h1>
-                    <div class="aside-proof">
-                        <div class="aside-proof-label">Atuação focada</div>
-                        <div class="aside-proof-title">Empresas e casos bancários selecionados</div>
-                        <p>Uma triagem objetiva organiza urgência, valor envolvido e as informações essenciais para o especialista.</p>
-                    </div>
-                    <div class="aside-signals" aria-label="Diferenciais do atendimento">
-                        <div><strong>Triagem direcionada</strong><span>Perguntas específicas para cada situação bancária.</span></div>
-                        <div><strong>Encaminhamento direcionado</strong><span>O especialista recebe as informações essenciais após suas respostas.</span></div>
-                        <div><strong>Atendimento sigiloso</strong><span>Dados tratados conforme a LGPD.</span></div>
+                    <div class="aside-main">
+                        <div class="eyebrow">Direito bancário</div>
+                        <h1 class="aside-title"><span>Problema com o banco.</span> <em>Entenda se o seu caso merece acompanhamento do especialista.</em></h1>
                     </div>
                 </div>
-                <div class="aside-foot"><span>Atendimento inicial em Direito Bancário · Conteúdo informativo</span></div>
             </aside>
 
             <div class="card" id="quizContainer">
+                <div class="surface-toggle" role="group" aria-label="Cor de fundo do quiz">
+                    <button type="button" data-surface="wine" aria-pressed="true" aria-label="Fundo vinho" title="Fundo vinho"></button>
+                    <button type="button" data-surface="light" aria-pressed="false" aria-label="Fundo claro" title="Fundo claro"></button>
+                </div>
                 <div class="progress-wrap" id="progressWrap" aria-label="Progresso da triagem">
                     <div class="track"><div class="bar" id="progressBar" style="width: 10%;"></div></div>
+                    <span class="progress-stage" id="progressStage">Início</span>
                 </div>
 
                 <div class="body" id="quizBody">
@@ -64,7 +62,7 @@
                             </button>
                             <button class="opt" type="button" data-branch="servidor" onclick="handleOptionSelect(1, 'Servidor de carreira', 'servidor')">
                                 <div class="opt-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
-                                <div class="opt-txt"><div class="opt-heading"><strong>Servidor de carreira</strong></div><span>Tenho consignados ou outras dívidas que comprometem a renda.</span></div><span class="opt-arrow">→</span>
+                                <div class="opt-txt"><div class="opt-heading"><strong>Servidor de carreira com dívidas</strong></div><span>Tenho consignados ou outras dívidas que comprometem a renda.</span></div><span class="opt-arrow">→</span>
                             </button>
                             <button class="opt" type="button" data-branch="aposentado" onclick="handleOptionSelect(1, 'Aposentado/pensionista', 'aposentado')">
                                 <div class="opt-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3"/><path d="M5 21a7 7 0 0 1 14 0M4 12h16"/></svg></div>
@@ -164,7 +162,7 @@
                             <p class="authority-disclaimer">Esta devolutiva resume as respostas informadas. O especialista poderá solicitar documentos adicionais no próximo contato.</p>
                         </article>
                         <div class="contact-intro">
-                            <div class="whatsapp-mark" aria-hidden="true">◔</div>
+                            <div class="whatsapp-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path transform="translate(7.1 6.6) scale(.41)" fill="currentColor" stroke="none" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
                             <div><h3>Falta pouco...</h3><p id="documentsHint"></p></div>
                         </div>
                         <form id="leadForm" onsubmit="handleLeadSubmit(event)">
@@ -185,7 +183,7 @@
                             <button type="submit" class="cta-btn" id="btnSubmit"><span>Enviar informações ao especialista</span><span aria-hidden="true">→</span></button>
                             <p class="form-status" id="submitStatus" role="alert" hidden></p>
                         </form>
-                        <div class="trust-footer"><span>🔒 Atendimento sigiloso · LGPD</span></div>
+                        <div class="trust-footer"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Atendimento sigiloso · LGPD</span></div>
                     </section>
 
                     <section class="quiz-step" id="disqualifiedStep">
@@ -198,7 +196,10 @@
                     </section>
                 </div>
 
-                <div class="foot">Atendimento inicial · Informações tratadas com sigilo conforme a LGPD</div>
+                <div class="foot">
+                    <p class="foot-note">Atendimento inicial · Informações tratadas com sigilo conforme a LGPD</p>
+                    <p class="foot-legal"><strong>Ana Maria Magalhães Advocacia</strong> <span>OAB/BA nº 75.942</span> <span>CNPJ 68.297.341/0001-04</span></p>
+                </div>
             </div>
         </div>
     </main>

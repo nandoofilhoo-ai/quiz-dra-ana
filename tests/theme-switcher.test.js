@@ -81,16 +81,6 @@ test('protege a contenção horizontal do Sculpted no mobile', () => {
     assert.match(mobileBlock, /\.opt-txt\s*\{[^}]*overflow-wrap:\s*anywhere/s);
 });
 
-test('usa a logo oficial no emblema lateral sem distorcer a imagem', () => {
-    const crest = html.match(/<div class="brand-crest"[^>]*>([\s\S]*?)<\/div>/i)?.[1] || '';
-    const logoPath = path.join(root, 'imagens', 'logo-am.webp');
-
-    assert.ok(fs.existsSync(logoPath), 'o arquivo da logo deve existir');
-    assert.match(crest, /<img[^>]+src="\/imagens\/logo-am\.webp"[^>]*alt=""/i);
-    assert.doesNotMatch(crest, /<svg\b/i, 'o emblema genérico não deve continuar no cabeçalho');
-    assert.match(styles, /\.brand-crest\s+img\s*\{[^}]*object-fit:\s*contain/s);
-});
-
 test('não mascara nem trunca a cópia dos cards no mobile', () => {
     const mobileBlock = themeStyles.match(/@media\s*\(max-width:\s*860px\)[\s\S]*?(?=@media\s*\(max-width:\s*600px\)|$)/)?.[0] || '';
     const narrowBlock = themeStyles.match(/@media\s*\(max-width:\s*600px\)[\s\S]*?(?=@media\s*\(prefers-reduced-motion|$)/)?.[0] || '';
@@ -136,18 +126,20 @@ test('entrega score de prioridade, termômetro semafórico e cautela sem laudo',
     assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.urgency-fill[\s\S]*?transition:\s*none/s);
 });
 
-test('copy de prazo usa linguagem direta e lateral mantém quebra editorial', () => {
+test('copy de prazo usa linguagem direta e lateral mantém quebra natural', () => {
     assert.match(html, /Seu prazo já está correndo\. Esta sinalização não garante resultado ou atendimento em prazo determinado\./i);
     assert.match(styles, /\.aside-title\s*>\s*span\s*,\s*\.aside-title\s+em\s*\{[^}]*display:\s*block/s);
-    assert.match(styles, /\.aside-title\s+em\s*\{[^}]*max-inline-size:\s*15ch[^}]*text-wrap:\s*balance/s);
+    assert.match(themeStyles, /html\[data-quiz-theme="sculpted"\] \.aside-title\s*\{[^}]*max-width:\s*100%/s);
+    assert.match(themeStyles, /html\[data-quiz-theme="sculpted"\] \.aside-title em\s*\{[^}]*max-inline-size:\s*100%[^}]*text-wrap:\s*pretty/s);
 });
 
-test('cópia final orienta o repasse ao especialista e atualiza a chamada lateral', () => {
+test('mantém a chamada principal da lateral sem os blocos extras', () => {
     const text = visibleText(html);
+    const sidebar = html.match(/<aside class="aside">([\s\S]*?)<\/aside>/)?.[1] || '';
 
-    assert.match(text, /Entenda se o caso merece acompanhamento do especialista/i);
     assert.match(text, /serão repassadas ao especialista/i);
-    assert.match(text, /informações essenciais para o especialista/i);
+    assert.match(sidebar, /Problema com o banco\.[\s\S]*?Entenda se o seu caso merece acompanhamento do especialista\./i);
+    assert.doesNotMatch(sidebar, /Atuação focada|Empresas e casos bancários selecionados|Diferenciais do atendimento|Atendimento inicial em Direito Bancário/i);
     assert.doesNotMatch(text, /merece análise jurídica/i);
     assert.doesNotMatch(text, /Enviar para análise/i);
 });
@@ -170,12 +162,14 @@ test('mantém consentimento antes dos dados e limita contato a manhã ou tarde',
     assert.doesNotMatch(period, /Noite/i);
 });
 
-test('mantém a cópia pública simples, sem dados institucionais pendentes ou travessões', () => {
+test('mantém a cópia pública simples, com dados institucionais confirmados e sem travessões', () => {
     const text = visibleText(html);
 
-    assert.doesNotMatch(text, /CNPJ|OAB\//i);
+    assert.match(text, /OAB\/BA nº 75\.942/);
+    assert.match(text, /CNPJ 68\.297\.341\/0001-04/);
     assert.doesNotMatch(text, /[—–]/);
     assert.match(text, /Financiamento imobiliário/);
     assert.match(text, /Golpe PIX de falsa central/);
     assert.match(text, /Residente no exterior/);
 });
+

@@ -32,7 +32,7 @@ Nada desta lista deve ser tratado como configurado sem evidência na conta corre
 - ManyChat/Instagram: acesso administrativo válido à conta ManyChat, canal Instagram profissional conectado e permissões para configurar gatilhos, palavras-chave, comentários, novo seguidor quando disponível e fluxos visuais. A tentativa de auditoria com o token disponibilizado retornou HTTP 401; além disso, a API pública não cria esses gatilhos ou fluxos visuais.
 - TikTok: acesso à conta e confirmação das permissões/capacidades disponíveis no canal antes de qualquer automação ou publicação de CTA.
 - n8n: endpoint remoto e credencial administrativa foram validados; os eventos sintéticos chegaram às abas `Analytics_Funil` e `Leads_Qualificados`. A chave permanece fora do repositório.
-- Publicação: o domínio oficial é o endereço de produção a usar na validação após cada deploy. Horários de contato e dados institucionais continuam pendentes.
+- Publicação: domínio oficial na Vercel e dados institucionais confirmados. Falta confirmar o número comercial e os horários de contato.
 - CRM: Pipezy.app ativo e validado com envio dinâmico sintético pelo workflow n8n publicado. O destino exige nome e telefone; o n8n mapeia o WhatsApp do formulário para telefone e envia os campos de triagem. Credencial e identificador do webhook permanecem fora do repositório. A necessidade de criar negócio/oportunidade automaticamente ainda depende de decisão operacional.
 
 ## Regra de precedência

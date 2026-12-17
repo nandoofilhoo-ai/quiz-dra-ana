@@ -8,7 +8,7 @@ Status: contrato canônico. O workflow remoto `Quiz Bancário - Analytics, Leads
 - `analytics` nunca contém PII. Não incluir nome, WhatsApp, cidade, estado, respostas textuais livres ou qualquer documento.
 - `lead_submission` só acontece depois da devolutiva, do consentimento e da coleta autorizada de contato.
 - Valores, faixas, etiquetas e respostas servem para triagem; não representam promessa de contratação, resultado, desconto ou prazo de solução.
-- O endpoint n8n remoto está configurado e foi validado com eventos sintéticos; falhas continuam sem bloquear o encaminhamento pelo canal humano aprovado.
+- O endpoint n8n remoto está configurado e foi validado com eventos sintéticos. O formulário sinaliza falhas de envio e permite nova tentativa.
 
 ## Envelope comum
 
@@ -94,7 +94,7 @@ Assim, não existe uma regra geral de “pular o WhatsApp”: a exceção depend
 - O webhook Pipezy exige `name` e `phone`. O n8n mapeia `name` diretamente e `whatsapp` do contrato canônico para `phone`; também envia `city`, `Ramo`, `Rótulo do ramo`, `Urgente` (boolean), `Faixa de valor` e `Estado`. Cidade usa o campo padrão do CRM; os demais campos de triagem foram criados/mapeados como campos do contato.
 - A autenticação usa o cabeçalho `X-Webhook-Secret`, com o valor guardado em credencial Header Auth do n8n. Não armazenar segredo nem identificador do endpoint Pipezy no repositório ou nesta documentação.
 - A integração Pipezy antiga foi desativada; a integração `Quiz Web - Triagem Bancária (auto)` permanece ativa. O fluxo validado cria o contato e mapeia a triagem; não cria negócio/oportunidade automaticamente.
-- No envio do formulário, o navegador enfileira o `lead_submission` com `sendBeacon` antes de redirecionar para o WhatsApp, permitindo a gravação mesmo que o titular abandone a conversa. Se o navegador não aceitar o beacon, usa `fetch` com `keepalive` como fallback.
+- A Vercel encaminha `/api/quiz-events` ao webhook de produção do n8n. O navegador envia `lead_submission` via `fetch` e abre o WhatsApp após receber resposta HTTP 2xx. Se o envio falhar, o formulário mantém os campos preenchidos e permite tentar novamente. A confirmação HTTP do n8n indica que o workflow iniciou. A criação do contato pode ser conferida na execução do nó do Pipezy.
 - Os nós remotos do Google Sheets usam mapeamento explícito dos campos de `body` para as colunas, não `autoMapInputData`, porque o webhook recebe um envelope com `headers`, `query` e `body`. Na aba `Leads_Qualificados`, o lead é consolidado nas colunas existentes `Data`, `Nome`, `WhatsApp`, `Problema`, `Detalhe_Origem`, `Faixa_Valor`, `Session_ID` e `Status`.
 - O teste dinâmico usou apenas dados sintéticos; os cinco contatos de teste no Pipezy e as linhas sintéticas `TESTE_AUTOMACAO` correspondentes na planilha foram removidos após a validação.
 - URLs fictícias, tokens em código e fallbacks que aparentem funcionar não são permitidos.
